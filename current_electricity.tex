@@ -1,0 +1,1842 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc,decorations.pathmorphing}
+\usepackage[american]{circuitikz}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{203B54}
+\definecolor{light}{HTML}{E8F0F5}
+\definecolor{muted}{HTML}{485967}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\headheight}{14pt}
+\setlist{nosep,leftmargin=*}
+\setlist[itemize]{label=$\bullet$}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{muted}{CURRENT ELECTRICITY}}
+\fancyhead[R]{\small\textcolor{muted}{Lecture notes}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\keyeq}[1]{\[\boxed{#1}\]}
+\newcounter{example}
+\newcommand{\example}[1]{\refstepcounter{example}\par\medskip\noindent\textbf{\textcolor{ink}{Example \theexample.}} #1\par\smallskip\textbf{Solution.}\par}
+\newcommand{\sourcepage}[1]{\par\smallskip{\footnotesize\textcolor{muted}{\itshape Source: handwritten page(s) #1.}}\par}
+\newcommand{\note}[1]{\par\smallskip{\small\textcolor{muted}{\textit{Note:} #1}}\par}
+\tikzset{>=Stealth,wire/.style={line width=.7pt},field/.style={->,thick,ink},dim/.style={<->,thin},body/.style={draw=ink,line width=.8pt,fill=light}}
+\newcommand{\cylinder}[3]{% x start, length, radius
+  \path[fill=light] (#1,#3) rectangle ({#1+#2},{-#3});
+  \draw[wire] (#1,#3)--({#1+#2},#3) (#1,-#3)--({#1+#2},-#3);
+  \draw[body] (#1,0) ellipse (.22 and #3);
+  \draw[wire] ({#1+#2},0) ellipse (.22 and #3);
+}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\textcolor{ink}{Current Electricity}}\\[3pt]
+
+\end{center}
+\section{Electric Current}
+Electric current is the rate of flow of electric charge through a cross-section of a conductor.
+\begin{center}
+\begin{tikzpicture}
+\cylinder{0}{3}{.42}
+\draw[field] (2.4,0)--(4.0,0) node[right] {$\Delta Q$ in $\Delta t$};
+\end{tikzpicture}
+\end{center}
+\begin{align*}
+I_{\mathrm{avg}}&=\frac{\text{charge transferred}}{\text{time interval}}
+=\frac{\Delta Q}{\Delta t},&
+I_{\mathrm{inst}}&=\lim_{\Delta t\to0}\frac{\Delta Q}{\Delta t}=\frac{\dd Q}{\dd t}.
+\end{align*}
+The SI unit of current is the ampere (A): $1\unit{A}=1\unit{C/s}$.
+\begin{itemize}
+\item Current does not follow the vector law of addition; it adds algebraically like a scalar.
+\item Hence current is not a vector quantity. It is a scalar (a rank-zero tensor).
+\end{itemize}
+\example{If $Q=t^2+4t+5$, find the instantaneous current at $t=3\unit{s}$ and average current from $0$ to $2\unit{s}$.}
+\begin{align*}
+I&=\frac{\dd Q}{\dd t}=2t+4, & I(3)&=6+4=\boxed{10\unit{A}},\\
+I_{\mathrm{avg}}&=\frac{Q(2)-Q(0)}{2-0}
+=\frac{4+8+5-5}{2}=\boxed{6\unit{A}}.
+\end{align*}
+\example{If $I=t^2+1$, find the charge passing through a cross-section from $0$ to $3\unit{s}$ and the number of electrons transferred in this time.}
+\begin{align*}
+\dd Q&=I\dd t,\\
+Q&=\int_0^3(t^2+1)\dd t
+=\left[\frac{t^3}{3}+t\right]_0^3=9+3=\boxed{12\unit{C}}.
+\end{align*}
+The magnitude of the charge of an electron is $e=1.602\times10^{-19}\unit{C}$.
+\[
+N=\frac{Q}{e}=\frac{12}{1.602\times10^{-19}}
+\approx\boxed{7.5\times10^{19}\text{ electrons}}.
+\]
+
+\newpage
+
+\section{Drift Velocity}
+\subsection{Motion of free electrons}
+In the absence of a net electric field inside a conductor ($\vec E_{\mathrm{net}}=0$), free electrons still move because of thermal energy. They have very high microscopic speeds (of order $10^5\unit{m\,s^{-1}}$), known here as their thermal speed, $u$.
+
+However, like molecules in a gas, the electrons move in random directions. Consequently, their average velocity is zero, and no net electric current flows:
+\[
+\langle\vec u\rangle=0,\qquad I=0.
+\]
+Even for an individual electron, its velocity averaged over many random collisions is zero in the absence of an applied field.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\cylinder{0}{4}{.62}
+\draw[wire] (0,0)--(-.75,0)--(-.75,-1.65)--(1.8,-1.65);
+\draw[wire] (2.05,-1.65)--(4.75,-1.65)--(4.75,0)--(4,0);
+\draw[very thick] (1.8,-2.02)--(1.8,-1.28);
+\draw[very thick] (2.05,-1.87)--(2.05,-1.43);
+\node[below] at (1.92,-2.04) {$V$};
+\node[above left] at (-.3,0) {$+$};
+\node[above right] at (4.3,0) {$-$};
+\draw[field] (.75,.95)--(3.25,.95) node[midway,above] {$\vec E$};
+\node at (2.7,-.2) {$e^-$};
+\draw[field] (2.45,-.2)--(1.15,-.2) node[midway,below] {$\vec F$};
+\end{tikzpicture}
+
+{\small A conductor connected to a battery; electron drift is opposite to the electric field.}
+\end{center}
+
+When a conductor is connected to a battery in a closed circuit, the battery maintains a potential difference and a nonzero electric field inside the conductor. Electrons do not simply accumulate indefinitely at one end; a steady current can flow.
+Thus $\vec E_{\mathrm{net}}\ne0$. An electron experiences a force and acceleration:
+\begin{align*}
+\vec F&=q\vec E=-e\vec E,\\
+\vec a&=\frac{\vec F}{m}=-\frac{e\vec E}{m}.
+\end{align*}
+
+It might seem that the electron would keep accelerating, so that its velocity would continually increase. However, its momentum changes repeatedly as a result of collisions with other particles, particularly the ion cores (kernels) of the conductor. A kernel refers to the nucleus and inner electrons, excluding valence electrons. Between collisions, electrons accelerate again under the electric field. This process results in a small, steady average velocity opposite to the applied field.
+
+\textbf{Drift velocity} ($\vec v_d$) is the average velocity of the free electrons in the presence of an electric field. Typical drift speeds are very small, of order $10^{-4}\unit{m\,s^{-1}}$, even though microscopic electron speeds are much larger.
+
+\begin{itemize}
+\item \textbf{Relaxation time} ($\tau$): the characteristic average time between successive collisions.
+\item \textbf{Free path} ($\lambda$): the distance traveled between successive collisions.
+\end{itemize}
+
+\newpage
+\subsection{Derivation of drift velocity}
+Consider the velocities of many electrons between successive collisions, in a model analogous to the motion of gas molecules.
+
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\foreach \x/\y in {0/0,2/1,2.1/-1.1,5.2/1,7/-0.7,3.6/-0.1}{
+\draw[pattern=north east lines,pattern color=muted,draw=ink] (\x,\y) circle (.18);}
+\draw[field] (.2,.1)--(1.76,.92) node[midway,above] {$e^-$};
+\draw[field] (2,0.78)--(2.1,-.87) node[midway,right] {$\vec v_1$};
+\node[right] at (2.2,1.1) {$\vec u_1$};
+\node[left] at (2,-.15) {$\tau_1,\lambda_1,\vec a$};
+\draw[field] (3.8,0)--(4.96,.92) node[midway,above] {$e^-$};
+\draw[field] (5.4,.86)--(6.8,-.55) node[midway,right] {$\vec v_2$};
+\node[above] at (5.2,1.25) {$\vec u_2$};
+\node[below left] at (6.25,-.1) {$\tau_2,\lambda_2,\vec a$};
+\end{tikzpicture}
+
+{\small Schematic of electrons changing velocity between collisions.}
+\end{center}
+For $N$ electrons, the drift velocity is their average velocity:
+\[
+\vec v_d=\vec v_{\mathrm{avg}}=\frac{\vec v_1+\vec v_2+\cdots+\vec v_N}{N}.
+\]
+Using $\vec v=\vec u+\vec a t$,
+\begin{align*}
+\vec v_1&=\vec u_1+\vec a\tau_1,\\
+\vec v_2&=\vec u_2+\vec a\tau_2,\\
+&\ \vdots\\
+\vec v_N&=\vec u_N+\vec a\tau_N.
+\end{align*}
+Hence,
+\[
+\vec v_d=\underbrace{\frac{\vec u_1+\cdots+\vec u_N}{N}}_{0}
++\vec a\underbrace{\frac{\tau_1+\tau_2+\cdots+\tau_N}{N}}_{\tau_{\mathrm{avg}}}.
+\]
+Because the microscopic velocities are randomly directed, their average is zero.
+\begin{align*}
+\vec v_d&=\vec a\tau_{\mathrm{avg}}\\
+&=-\frac{e\vec E}{m}\tau_{\mathrm{avg}}.
+\end{align*}
+\keyeq{\vec v_d=-\frac{e\vec E\tau_{\mathrm{avg}}}{m}}
+The mean free path is
+\[
+\lambda_m=\frac{\lambda_1+\lambda_2+\cdots+\lambda_N}{N}.
+\]
+The ratio $\lambda_m/\tau_{\mathrm{avg}}$ is a characteristic speed between collisions.
+
+\newpage
+\subsection{Relationship between drift velocity and potential difference}
+\begin{center}
+\begin{tikzpicture}
+\cylinder{0}{4.4}{.55}
+\draw[field] (1,.9)--(3.4,.9) node[midway,above] {$\vec E$};
+\draw[field] (3.4,0)--(1,0) node[midway,above] {$e^-$};
+\draw[dim] (0,-.85)--(4.4,-.85) node[midway,below] {$\ell$};
+\draw[wire] (0,0)--(-.55,0)--(-.55,-1.7)--(2,-1.7);
+\draw[wire] (2.25,-1.7)--(4.95,-1.7)--(4.95,0)--(4.4,0);
+\draw[very thick] (2,-2.02)--(2,-1.38);
+\draw[very thick] (2.25,-1.91)--(2.25,-1.49);
+\node[below] at (2.13,-2.03) {$V$};
+\end{tikzpicture}
+\end{center}
+For a uniform electric field along the conductor,
+\[
+\dd V=-\vec E\cdot\dd\vec x,
+\qquad \Delta V=-E\Delta x.
+\]
+If $V$ denotes the magnitude of the potential difference across its length $\ell$, then
+\[
+V=E\ell,\qquad E=\frac{V}{\ell}.
+\]
+From the drift-velocity equation (taking magnitudes),
+\keyeq{v_d=\frac{eV\tau_{\mathrm{avg}}}{m\ell}}
+Electrons drift from lower potential toward higher potential, opposite to the direction of the conventional current.
+
+\subsection{Relationship between current and drift velocity}
+Let $n$ be the number of free electrons per unit volume (electron number density) and $A$ the cross-sectional area.
+\begin{center}
+\begin{tikzpicture}[scale=.96]
+\cylinder{0}{6}{.85}
+\path[pattern=north east lines,pattern color=muted!55] (2.3,-.85) rectangle (3.9,.85);
+\draw[wire] (2.3,0) ellipse (.22 and .85);
+\draw[wire] (3.9,0) ellipse (.22 and .85);
+\draw[<-] (4.05,.72)--(4.65,.98) node[right] {$A$};
+\draw[field] (5.4,1.25)--(1.0,1.25) node[midway,above] {$\vec E$};
+\foreach \x/\y in {.8/.38,.7/-.28,2.7/.4,2.7/-.35}{
+\node at (\x,\y) {$e^-$};\draw[field] ({\x+.28},\y)--({\x+.68},\y);}
+\draw[dim] (2.3,-1.13)--(3.9,-1.13) node[midway,below] {$v_d\dd t$};
+\end{tikzpicture}
+\end{center}
+In time $\dd t$, electrons drift a distance $v_d\dd t$. In the drift model, the net number crossing the cross-section corresponds to the number contained in the shaded volume immediately upstream of it:
+\[
+\text{volume}=Av_d\dd t,
+\qquad \text{number of electrons}=nAv_d\dd t.
+\]
+The magnitude of the charge passing the cross-section is
+\[
+\dd Q=(\text{number of electrons})e=neAv_d\dd t.
+\]
+Therefore,
+\keyeq{I=\frac{\dd Q}{\dd t}=nev_dA}
+
+\newpage
+\subsection{Derivation of Ohm's law from drift velocity}
+Using the two results obtained earlier,
+\begin{align*}
+I&=v_d e n A,\\
+v_d&=\frac{eV\tau_{\mathrm{avg}}}{m\ell},\\
+I&=\frac{ne^2\tau_{\mathrm{avg}}A}{m\ell}V.
+\end{align*}
+Rearranging,
+\keyeq{V=\left(\frac{m\ell}{ne^2\tau_{\mathrm{avg}}A}\right)I}
+Here $m$ is the electron mass, $\ell$ the length of the conductor, $e$ the magnitude of the electron charge, $n$ the free-electron number density, $A$ the cross-sectional area, and $\tau_{\mathrm{avg}}$ the average relaxation time. When temperature and other physical conditions are held constant and the material is ohmic, the quantity in parentheses is constant. Thus,
+\[
+\boxed{V\propto I}\qquad\text{(Ohm's law).}
+\]
+
+\section{Electrical Resistance and Resistivity}
+Electrical resistance is the ratio of potential difference to current (for nonzero current):
+\keyeq{R=\frac{V}{I}}
+The SI unit of resistance is the ohm ($\Omega$).
+
+Substituting the expression derived above, writing $\tau=\tau_{\mathrm{avg}}$,
+\begin{align*}
+R&=\frac{V}{I}=\frac{m\ell}{ne^2\tau A}\\
+&=\frac{m}{ne^2\tau}\cdot\frac{\ell}{A}.
+\end{align*}
+Defining resistivity, $\rho$, we obtain
+\[
+\boxed{\rho=\frac{m}{ne^2\tau}},\qquad
+\boxed{R=\frac{\rho\ell}{A}}.
+\]
+Both $n$ and $\tau$ depend on the material and may depend on temperature. At a given temperature, a particular material has a characteristic resistivity. Resistivity is independent of the macroscopic shape and size of a uniform material.
+\[
+\rho=\frac{RA}{\ell},
+\qquad [\rho]=\Omega\cdot\mathrm m.
+\]
+
+\newpage
+\subsection{Changing the dimensions of a wire}
+\example{A wire of length $\ell$ has resistance $R$. It is stretched to twice its original length. Find the new resistance.}
+Assume that the volume and resistivity remain constant. For the initial and final wires,
+\[
+R_1=\frac{\rho\ell_1}{A_1},\qquad R_2=\frac{\rho\ell_2}{A_2}.
+\]
+Taking their ratio,
+\[
+\frac{R_1}{R_2}=\frac{\ell_1 A_2}{\ell_2 A_1}.
+\]
+Since the volume is conserved, $\ell_1A_1=\ell_2A_2$, so
+\[
+\frac{\ell_1}{\ell_2}=\frac{A_2}{A_1}=\frac{1}{2}.
+\]
+Thus,
+\[
+\frac{R_1}{R_2}=\left(\frac{A_2}{A_1}\right)^2=\frac14,
+\qquad \boxed{R_2=4R}.
+\]
+
+\example{A wire of resistance $R$ is compressed to half of its original length. Find its new resistance.}
+The volume is constant, so halving the length doubles the cross-sectional area.
+\[
+R'=\frac{\rho(\ell/2)}{2A}=\frac{1}{4}\frac{\rho\ell}{A}
+=\boxed{\frac{R}{4}}.
+\]
+
+\subsubsection*{Shortcut}
+If the volume and resistivity are conserved and the length changes by a factor $k$, then
+\[
+\boxed{R'=k^2R},\qquad k=\frac{\ell_f}{\ell_i}.
+\]
+Here $R$ is the initial resistance and $R'$ is the final resistance. The factor $k$ can be greater than one (stretching) or less than one (compression).
+\begin{center}
+\begin{tikzpicture}
+\cylinder{0}{2.3}{.48}
+\draw[dim] (0,-.8)--(2.3,-.8) node[midway,below] {$\ell_i$};
+\draw[->,thick] (2.8,0)--(3.75,0) node[midway,above] {stretch};
+\cylinder{4.3}{4.1}{.34}
+\draw[dim] (4.3,-.8)--(8.4,-.8) node[midway,below] {$\ell_f=2\ell_i$};
+\node[above] at (1.15,.56) {$A_i$};
+\node[above] at (6.35,.45) {$A_f=A_i/2$};
+\end{tikzpicture}
+\end{center}
+
+
+\newpage
+\subsection{Resistance of conductors of different shapes}
+\example{For a cuboid of resistivity $\rho$ and dimensions $a$, $b$ and $c$, find the resistance between faces 1 and 2 and between faces 3 and 4.}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\coordinate (A) at (0,0);\coordinate (B) at (3,0);\coordinate (C) at (3,2);
+\coordinate (D) at (0,2);\coordinate (A2) at (.8,.65);\coordinate (B2) at (3.8,.65);
+\coordinate (C2) at (3.8,2.65);\coordinate (D2) at (.8,2.65);
+\fill[light] (A)--(B)--(C)--(D)--cycle;
+\fill[light!70!white] (D)--(C)--(C2)--(D2)--cycle;
+\fill[light!80!muted] (B)--(B2)--(C2)--(C)--cycle;
+\draw[wire] (A)--(B)--(C)--(D)--cycle (D)--(D2)--(C2)--(C) (C2)--(B2)--(B);
+\draw[dashed] (A)--(A2)--(B2) (A2)--(D2);
+\node at (1.9,2.33) {1};
+\node at (2.16,.34) {2};
+\node at (.20,1.20) {3};
+\node at (3.42,1.34) {4};
+\draw[field] (1.9,3.2)--(1.9,2.6) node[above left,pos=0] {$I$};
+\draw[field] (1.9,.2)--(1.9,-.55) node[below] {$I$};
+\draw[field] (-.75,1)--(-.10,1) node[above,pos=0] {$I$};
+\draw[field] (3.6,1.5)--(4.5,1.5) node[right] {$I$};
+\draw[dim] (-1.15,0)--(-1.15,2) node[midway,left] {$c$};
+\draw[dim] (0,-.95)--(3,-.95) node[midway,below] {$b$};
+\draw[dim] (4.05,.02)--(4.85,.67) node[midway,below right] {$a$};
+\node at (1.5,1.05) {$\rho$};
+\end{tikzpicture}
+\end{center}
+The two arrow pairs indicate separate orientations of current flow. For current along dimension $c$, the perpendicular area is $ab$. For current along dimension $b$, the perpendicular area is $ac$.
+\[
+\boxed{R_{1-2}=\frac{\rho c}{ab}},\qquad
+\boxed{R_{3-4}=\frac{\rho b}{ac}}.
+\]
+
+\example{Find the resistance of a hollow cylindrical wire of length $\ell$, inner radius $R_1$, outer radius $R_2$ and resistivity $\rho$ when current flows along its axis.}
+\begin{center}
+\begin{tikzpicture}
+\cylinder{0}{4.4}{.9}
+\draw[fill=white,wire] (0,0) ellipse (.11 and .38);
+\draw[dashed] (0,.38)--(4.4,.38) (0,-.38)--(4.4,-.38);
+\draw[fill=white,wire] (4.4,0) ellipse (.11 and .38);
+\draw[field] (1.2,.58)--(3.2,.58) node[midway,above] {$I$};
+\node[above] at (2.2,.92) {$\rho$};
+\draw[->] (0,0)--(0,.38) node[above left] {$R_1$};
+\draw[->] (4.4,0)--(4.4,.9) node[above right] {$R_2$};
+\node at (2.2,0) {Hollow};
+\draw[dim] (0,-1.18)--(4.4,-1.18) node[midway,below] {$\ell$};
+\end{tikzpicture}
+\end{center}
+The cross-sectional area available to the current is an annulus:
+\[
+A=\pi R_2^2-\pi R_1^2=\pi(R_2^2-R_1^2).
+\]
+Therefore,
+\keyeq{R=\frac{\rho\ell}{\pi(R_2^2-R_1^2)}}
+
+
+\newpage
+\example{For the same hollow cylinder, find its resistance if current flows radially outward from the inner surface to the outer surface.}
+The geometry and material are the same as in the preceding example. Only the direction of current changes.
+
+\begin{center}
+\begin{tikzpicture}
+\cylinder{0}{4.6}{1}
+\draw[fill=white] (0,0) ellipse (.10 and .35);
+\draw[fill=white] (4.6,0) ellipse (.10 and .35);
+\draw[dashed] (0,.35)--(4.6,.35) (0,-.35)--(4.6,-.35);
+\foreach \x in {1.2,3.3}{
+\draw[field] (\x,.36)--(\x,1.45) node[above] {$I$};
+\draw[field] (\x,-.36)--(\x,-1.45) node[below] {$I$};}
+\node at (2.3,0) {Hollow};
+\node at (5.05,0) {$\rho$};
+\begin{scope}[shift={(7.4,0)}]
+\fill[light] (0,0) circle (1);
+\fill[white] (0,0) circle (.35);
+\draw[wire] (0,0) circle (1) (0,0) circle (.35);
+\draw[pattern=north east lines,even odd rule,pattern color=muted] (0,0) circle (.73) (0,0) circle (.59);
+\draw[field] (0,0)--(.59,0) node[midway,below] {$r$};
+\draw[<->] (0,.59)--(0,.73);
+\draw[<-] (0,.67)--(.62,1.18) node[above] {$\dd r$};
+\node[below] at (0,-1.1) {Cross-section};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Consider an infinitesimally thin cylindrical shell of radius $r$, radial thickness $\dd r$ and length $\ell$. Current flows through the cylindrical surface of area $2\pi r\ell$ across a distance $\dd r$.
+\[
+\dd R=\frac{\rho\dd r}{2\pi r\ell}
+=\frac{\rho}{2\pi\ell}\frac{\dd r}{r}.
+\]
+
+There are infinitely many concentric shells. In steady state, the same total current crosses each complete shell, one after another, so the shells are effectively in series. Hence their resistances must be added by integration.
+\begin{align*}
+R_{\mathrm{net}}&=\int_{R_1}^{R_2}\dd R\\
+&=\frac{\rho}{2\pi\ell}\int_{R_1}^{R_2}\frac{\dd r}{r}\\
+&=\frac{\rho}{2\pi\ell}\left[\ln r\right]_{R_1}^{R_2}.
+\end{align*}
+\keyeq{R_{\mathrm{net}}=\frac{\rho}{2\pi\ell}\ln\left(\frac{R_2}{R_1}\right)}
+
+
+\newpage
+\example{Find the resistance of a truncated conical conductor of length $\ell$, end radii $a$ and $b$, and resistivity $\rho$, with current flowing axially. Assume $(b-a)\ll\ell$ as given in the notes.}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\fill[light] (0,.55)--(5,1.15)--(5,-1.15)--(0,-.55)--cycle;
+\draw[wire] (0,.55)--(5,1.15) (0,-.55)--(5,-1.15);
+\draw[body] (0,0) ellipse (.18 and .55);
+\draw[wire] (5,0) ellipse (.22 and 1.15);
+\fill[pattern=north east lines,pattern color=muted] (3,.91)--(3.25,.94)--(3.25,-.94)--(3,-.91)--cycle;
+\draw[wire] (3,0) ellipse (.16 and .91);
+\draw[wire] (3.25,0) ellipse (.16 and .94);
+\draw[->] (-.65,0)--(5.65,0) node[below] {$x$};
+\draw[field] (-1.55,0)--(-.72,0) node[midway,above] {$I$};
+\draw[field] (5.75,0)--(6.65,0) node[midway,above] {$I$};
+\draw[->] (0,0)--(0,.55) node[pos=.55,left] {$a$};
+\draw[->] (5,0)--(5,1.15) node[midway,right] {$b$};
+\draw[->] (3,0)--(3,.91) node[pos=.5,left] {$r$};
+\draw[dashed] (0,.55)--(5,.55);
+\draw (1,.55) arc[start angle=0,end angle=6.84,radius=1];
+\node[above] at (1.15,.61) {$\theta$};
+\node[above left] at (0,.55) {$A$};
+\node[above] at (5,1.16) {$B$};
+\node[below left] at (0,-.05) {$O$};
+\draw[dim] (0,-1.5)--(5,-1.5) node[midway,below] {$\ell$};
+\draw[<->] (3,-.93)--(3.25,-.96);
+\node[below] at (3.15,-1.02) {$\dd x$};
+\end{tikzpicture}
+\end{center}
+For a thin axial slice at position $x$, the cross-sectional area is $\pi r^2$:
+\begin{equation}
+\dd R=\frac{\rho\dd x}{\pi r^2}.
+\label{eq:cone}
+\end{equation}
+Take $O$ as the origin and the axis of the cone as the $x$-axis. The equation of line $AB$ is of the form $y=mx+c$. Its slope and intercept are
+\[
+m=\tan\theta=\frac{b-a}{\ell},\qquad c=a.
+\]
+Therefore the radius is
+\[
+r=\frac{b-a}{\ell}x+a,\qquad
+\frac{\dd r}{\dd x}=\frac{b-a}{\ell},
+\qquad \dd x=\frac{\ell}{b-a}\dd r.
+\]
+Substituting in \eqref{eq:cone} and integrating,
+\begin{align*}
+\dd R&=\frac{\rho\ell}{\pi(b-a)}\frac{\dd r}{r^2},\\
+R_{\mathrm{net}}&=\frac{\rho\ell}{\pi(b-a)}\int_a^b\frac{\dd r}{r^2}\\
+&=\frac{\rho\ell}{\pi(b-a)}\left[-\frac{1}{r}\right]_a^b\\
+&=\frac{\rho\ell}{\pi(b-a)}\left(\frac1a-\frac1b\right).
+\end{align*}
+\keyeq{R_{\mathrm{net}}=\frac{\rho\ell}{\pi ab}}
+\note{This derivation uses the approximation of nearly uniform axial current across each thin slice, consistent with the given gradual taper.}
+
+
+\newpage
+\section{Effect of Temperature on Resistance and Resistivity}
+Recall the relations
+\[
+R=\frac{m\ell}{ne^2\tau A}=\frac{\rho\ell}{A},
+\qquad \rho=\frac{m}{ne^2\tau}.
+\]
+Here $\ell$ is the length in the direction of current flow, $m$ the mass of an electron, $n$ the density of free electrons, $\tau$ the average relaxation time, and $A$ the cross-sectional area perpendicular to current.
+
+\subsection{Conductors}
+As temperature increases, both $n$ and $\tau$ can change.
+\begin{itemize}
+\item The lattice ions vibrate more strongly, increasing the frequency of collisions; hence the average relaxation time decreases:
+\[
+T\uparrow\ \Rightarrow\ \tau\downarrow\ \Rightarrow\ \rho\uparrow,\ R\uparrow.
+\]
+\item If the density of free electrons were to increase, it would have the opposite effect:
+\[
+n\uparrow\ \Rightarrow\ \rho\downarrow,\ R\downarrow.
+\]
+\end{itemize}
+However, metals already have a very high free-electron density (of order $10^{29}\unit{m^{-3}}$ at room temperature), and its relative change is usually negligible. The effect of decreasing $\tau$ dominates. Thus the resistance and resistivity of ordinary metallic conductors generally increase with temperature.
+
+\subsection{Semiconductors (e.g., silicon and germanium)}
+An increase in temperature decreases relaxation time, tending to increase resistance and resistivity. At the same time, thermal excitation significantly increases the number of charge carriers, tending to decrease resistance and resistivity.
+\[
+\begin{array}{rcl}
+\tau\downarrow&\Rightarrow& R,\rho\uparrow,\\
+n\uparrow&\Rightarrow& R,\rho\downarrow.
+\end{array}
+\]
+At room temperature, intrinsic semiconductors have relatively few free charge carriers compared with metals. In the ordinary intrinsic regime, the increase in carrier density dominates the decrease in mobility. Therefore,
+\[
+\boxed{T\uparrow\ \Rightarrow\ R,\rho\downarrow}.
+\]
+
+\subsection{Alloys}
+For some alloys, such as nichrome, manganin and constantan, resistance and resistivity remain nearly unchanged as temperature increases over a suitable temperature range.
+
+
+\newpage
+\section{Temperature Coefficient of Resistance}
+If the temperature changes from $T$ to $T+\dd T$, the initial resistance $R_0$ changes by $\dd R$. Experimentally, for the approximately linear temperature range, the change in resistance is proportional to the change in temperature and to the reference resistance:
+\[
+\dd R\propto\dd T,\qquad \dd R\propto R_0.
+\]
+Thus,
+\[
+\boxed{\dd R=\alpha R_0\dd T},
+\]
+where $\alpha$ is the temperature coefficient of resistance, evaluated relative to the reference resistance $R_0$ at $T_i$.
+
+Assuming $\alpha$ is approximately constant over the temperature interval,
+\begin{align*}
+\int_{R_0}^{R_f}\dd R&=\int_{T_i}^{T_f}\alpha R_0\dd T,\\
+R_f-R_0&=\alpha R_0\int_{T_i}^{T_f}\dd T,\\
+R_f-R_0&=\alpha R_0(T_f-T_i),\\
+R_f&=R_0\bigl[1+\alpha(T_f-T_i)\bigr].
+\end{align*}
+With $\Delta T=T_f-T_i$,
+\keyeq{R_f=R_0(1+\alpha\Delta T)}
+Substituting $R=\rho\ell/A$, and neglecting thermal changes in geometry,
+\[
+\frac{\rho_f\ell}{A}=\frac{\rho_0\ell}{A}(1+\alpha\Delta T),
+\]
+so
+\keyeq{\rho_f=\rho_0(1+\alpha\Delta T)}
+Rearranging the resistance equation,
+\keyeq{\alpha=\frac{R_f-R_0}{R_0\Delta T}=\frac{\Delta R}{R_0\Delta T}}
+The unit of $\alpha$ is $({}^{\circ}\mathrm C)^{-1}$ or $\mathrm K^{-1}$.
+Although treated as constant here, $\alpha$ can vary with temperature.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Material & Typical sign of $\alpha$ \\
+\midrule
+Metallic conductors & Positive \\
+Intrinsic semiconductors & Negative \\
+Certain alloys & Approximately zero \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\newpage
+\subsection{Worked problems}
+\example{The resistance of a heating element at $27\,{}^\circ\mathrm C$ is $100\unit{\Omega}$. At what temperature will its resistance be $117\unit{\Omega}$ if $\alpha=1.7\times10^{-4}\,({}^\circ\mathrm C)^{-1}$?}
+\begin{align*}
+R_f&=R_0(1+\alpha\Delta T),\\
+\frac{117}{100}&=1+1.7\times10^{-4}\Delta T,\\
+\Delta T&=\frac{1.7\times10^{-1}}{1.7\times10^{-4}}=10^3\,{}^\circ\mathrm C,\\
+T_f-T_i&=1000\,{}^\circ\mathrm C,\\
+T_f&=1000+27=\boxed{1027\,{}^\circ\mathrm C}.
+\end{align*}
+\note{The calculation assumes constant $\alpha$ over the entire range, as in the source problem.}
+
+\example{The resistance of a platinum wire is $5\unit{\Omega}$ at the ice point and $5.5\unit{\Omega}$ at the steam point. Find the temperature at which the resistance of the wire is $5.8\unit{\Omega}$.}
+First find the temperature coefficient of resistance using $\Delta T=100\unit{K}$:
+\begin{align*}
+\alpha&=\frac{\Delta R}{R_0\Delta T}\\
+&=\frac{0.5}{5\times100}=\frac1{1000}=10^{-3}\unit{K^{-1}}.
+\end{align*}
+Taking the ice point ($0\,{}^\circ\mathrm C$) as the reference,
+\begin{align*}
+R_f&=R_0(1+\alpha\Delta T),\\
+5.8&=5.0(1+10^{-3}\Delta T),\\
+\frac{5.8}{5}-1&=10^{-3}\Delta T,\\
+\Delta T&=\frac{0.8}{5\times10^{-3}}=160\unit{K}.
+\end{align*}
+Hence $T_f=\boxed{160\,{}^\circ\mathrm C}$ (equivalently, approximately $433\unit{K}$).
+
+
+\newpage
+\example{Two wires of equal length $\ell$ and cross-sectional area $A$, but with resistivities $\rho_1,\rho_2$ and temperature coefficients $\alpha_1,\alpha_2$, are connected in series. Find the relation among these quantities such that their combined resistance is independent of temperature.}
+\begin{center}
+\begin{tikzpicture}
+\draw[body,pattern=north east lines,pattern color=ink] (0,0) rectangle (3,.5);
+\draw[body] (3,0) rectangle (6,.5);
+\node[above] at (1.5,.5) {$\rho_1,\alpha_1$};
+\node[above] at (4.5,.5) {$\rho_2,\alpha_2$};
+\draw[dim] (0,-.25)--(3,-.25) node[midway,below] {$\ell$};
+\draw[dim] (3,-.25)--(6,-.25) node[midway,below] {$\ell$};
+\node[below right] at (6,.5) {$A$};
+\end{tikzpicture}
+\end{center}
+Let $R_1$ and $R_2$ be the resistances at the reference temperature. For a temperature change $\Delta T$,
+\begin{align*}
+R_{1f}&=R_1(1+\alpha_1\Delta T),\\
+R_{2f}&=R_2(1+\alpha_2\Delta T).
+\end{align*}
+Both wires are in series, so their individual resistances must be added to obtain the equivalent resistance.
+
+For temperature-independent resistance,
+\begin{align*}
+R_{1f}+R_{2f}&=R_1+R_2,\\
+R_1+R_1\alpha_1\Delta T+R_2+R_2\alpha_2\Delta T&=R_1+R_2,\\
+R_1\alpha_1+R_2\alpha_2&=0.
+\end{align*}
+Using $R_1=\rho_1\ell/A$ and $R_2=\rho_2\ell/A$,
+\[
+\frac{\rho_1\ell}{A}\alpha_1+\frac{\rho_2\ell}{A}\alpha_2=0.
+\]
+Consequently,
+\keyeq{\rho_1\alpha_1+\rho_2\alpha_2=0}
+
+
+\section{Current Density}
+Current density $\vec J$ points in the direction of conventional current flow. For uniform current density and a cross-section perpendicular to the flow,
+\[
+J=\frac{I}{A},
+\qquad [J]=\mathrm{A\,m^{-2}}.
+\]
+More generally for a plane surface and uniform $\vec J$, letting $\theta$ be the angle between $\vec J$ and the area vector $\vec A$,
+\keyeq{I=JA\cos\theta=\vec J\cdot\vec A}
+When the area vector is parallel to the current, the surface itself is perpendicular to the current and $\theta=0$.
+
+
+\newpage
+\section{Ohm's Law}
+All physical conditions (such as temperature, pressure and humidity) remaining the same, the potential difference across the ends of an ohmic conductor is directly proportional to the current flowing through it.
+\[
+\Delta V\propto I,\qquad \boxed{\Delta V=IR}.
+\]
+\begin{center}
+\begin{tikzpicture}
+\cylinder{0}{3.4}{.55}
+\draw[field] (-.8,0)--(2.45,0) node[midway,above] {$I$};
+\draw[dim] (0,-.79)--(3.4,-.79) node[midway,below] {$\Delta V$};
+\begin{scope}[shift={(6,0)}]
+\draw[->] (-.3,0)--(3.2,0) node[right] {$I$};
+\draw[->] (0,-.25)--(0,2.05) node[above] {$\Delta V$};
+\draw[thick,ink] (0,0)--(2.7,1.7);
+\draw (.7,0) arc[start angle=0,end angle=32.2,radius=.7];
+\node at (.94,.22) {$\theta$};
+\node[above left] at (2.6,1.7) {Ohmic};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+For ohmic conductors, the $\Delta V$--$I$ graph is linear and its slope is constant:
+\[
+\text{slope}=\frac{\Delta V}{I}=R
+\quad\text{(represented by }\tan\theta\text{ for appropriate axis scales).}
+\]
+
+\subsection{Proof from drift velocity}
+\begin{align*}
+I&=v_d enA\\
+&=\frac{eV}{m\ell}\tau enA\\
+&=\frac{ne^2\tau A}{m\ell}V.
+\end{align*}
+Rearranging,
+\[
+\frac{V}{I}=\frac{m\ell}{ne^2\tau A}.
+\]
+The right-hand side is constant under fixed physical conditions in the ohmic regime. Hence $V/I$ is constant, which proves Ohm's law within this model.
+
+\subsection{Ohm's law in vector form}
+Using $E=V/\ell$ and $J=I/A$,
+\begin{align*}
+\frac{V}{I}&=\frac{m\ell}{ne^2\tau A},\\
+\frac{V}{\ell}&=\frac{m}{ne^2\tau}\frac{I}{A},\\
+E&=\rho J.
+\end{align*}
+Current density and electric field have the same direction in an isotropic ohmic conductor, giving
+\[
+\boxed{\vec E=\rho\vec J}.
+\]
+Conductivity is $\sigma=1/\rho$, so
+\keyeq{\vec J=\sigma\vec E}
+
+
+\newpage
+\subsection{Non-ohmic conductors and devices}
+At high currents, conductors may heat up and cease to obey Ohm's law because the physical conditions no longer remain constant. Devices such as diodes are also non-ohmic: their current--voltage relationship is nonlinear.
+
+\begin{center}
+\begin{tikzpicture}[scale=.99]
+\draw[->] (-.4,0)--(3.8,0) node[right] {$I$};
+\draw[->] (0,-.4)--(0,3) node[above] {$\Delta V$};
+\draw[thick,ink] (0,0)--(1.7,1.05) .. controls (2.38,1.53) and (2.52,2.25) .. (2.65,2.75);
+\node[align=center,below] at (1.75,-.48) {Non-ohmic conductor};
+\begin{scope}[shift={(6,0)}]
+\draw[->] (-.35,0)--(3.8,0) node[right] {$I$};
+\draw[->] (0,-.4)--(0,3) node[above] {$\Delta V$};
+\draw[thick,ink] (0,0) .. controls (.65,.2) and (.95,1.2) .. (1.4,2.05)
+ .. controls (1.65,2.65) and (2,2.65) .. (2.22,2.05)
+ .. controls (2.48,1.2) and (2.87,1.1) .. (3.15,1.1);
+\draw[->,muted] (3.2,2.7)--(2.38,1.85);
+\node[align=center,font=\small] at (3,3.02) {$\dd V/\dd I<0$};
+\node[align=center,below] at (1.75,-.48) {Possible gas-discharge characteristic};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+In certain gas-discharge regimes, the voltage decreases as current increases. The corresponding differential resistance can be negative:
+\[
+\frac{\dd V}{\dd I}<0.
+\]
+
+
+\section{Combination of Resistances}
+\subsection{Series connection}
+\begin{center}
+\begin{circuitikz}[scale=1.05]
+\draw (0,0) to[short,i>^=$I$] (0,2)
+ to[R,l=$R_1$,i>^=$I$] (2,2)
+ to[R,l=$R_2$,i>^=$I$] (4,2)
+ to[R,l=$R_3$] (6,2)
+ to[short,i>^=$I$] (6,0)
+ to[battery1,invert,l_=$V$] (0,0);
+\end{circuitikz}
+\end{center}
+In a series connection, the same current $I$ flows through every resistor, while the voltage drops may be different. The potential difference across the whole combination is the sum of the individual voltage drops:
+\begin{align*}
+V&=V_1+V_2+V_3,\\
+IR_{\mathrm{eq}}&=IR_1+IR_2+IR_3.
+\end{align*}
+Dividing by the common current $I$,
+\keyeq{R_{\mathrm{eq}}=R_1+R_2+R_3+\cdots}
+
+\newpage
+\begingroup
+\setlength{\parskip}{3pt}
+\subsection{Parallel connection}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) to[short,i>^=$I$] (0,2) to[short] (1,2);
+\draw (1,2) -- (1,3.2) to[R,l=$R_1$,i>^=$I_1$] (5,3.2) -- (5,2);
+\draw (1,2) to[R,l=$R_2$,i>^=$I_2$] (5,2);
+\draw (1,2) -- (1,.8) to[R,l=$R_3$,i>^=$I_3$] (5,.8) -- (5,2);
+\draw (5,2) -- (6,2) to[short,i>^=$I$] (6,0) to[battery1,invert,l_=$V$] (0,0);
+\draw (1,2) node[circ]{} node[left] {$V$} (5,2) node[circ]{} node[right] {$0$};
+\end{circuitikz}
+\par}\smallskip
+In a parallel combination, the potential difference across each resistor is the same, while the total current is divided among the branches.
+\begin{align*}
+I&=I_1+I_2+I_3,\\
+\frac{V}{R_{\mathrm{eq}}}&=\frac{V}{R_1}+\frac{V}{R_2}+\frac{V}{R_3}.
+\end{align*}
+Therefore,
+\keyeq{\frac1{R_{\mathrm{eq}}}=\frac1{R_1}+\frac1{R_2}+\frac1{R_3}+\cdots}
+For two resistors in parallel,
+\keyeq{R_{\mathrm{eq}}=\frac{R_1R_2}{R_1+R_2}}
+For \(n\) equal resistors, each of resistance \(R\),
+\keyeq{R_{\mathrm{eq}}=\frac{R}{n}}
+In particular, two equal resistors in parallel have equivalent resistance \(R/2\).
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the current and potential drop across both resistors in the following series circuit.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0)--(0,1.6) to[R,l=$2\,\Omega$] (2.3,1.6) to[R,l=$4\,\Omega$] (4.6,1.6)--(4.6,0) to[battery1,invert,l_=$12\,\mathrm V$] (0,0);
+\end{circuitikz}
+\par}\smallskip
+\[
+R_{\mathrm{eq}}=2+4=6\unit{\Omega},\qquad
+I=\frac{V}{R_{\mathrm{eq}}}=\frac{12}{6}=2\unit A.
+\]
+The same current passes through both resistors:
+\[
+V_1=2(2)=4\unit V,\qquad V_2=4(2)=8\unit V.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the current and potential drop across each resistor, and the total current drawn from the cell.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0)--(0,2) to[R,l=$6\,\Omega$] (4,2)--(4,0) to[battery1,invert,l_=$12\,\mathrm V$] (0,0);
+\draw (0,1) node[circ]{} to[R,l=$3\,\Omega$] (4,1) node[circ]{};
+\end{circuitikz}
+\par}\smallskip
+\[
+R_{\mathrm{eq}}=\frac{6(3)}{6+3}=2\unit{\Omega},
+\qquad I=\frac{12}{2}=6\unit A.
+\]
+Both branches have a potential drop of \(12\unit V\). Thus,
+\[
+I_1=\frac{12}{6}=\boxed{2\unit A},\qquad
+I_2=\frac{12}{3}=\boxed{4\unit A}.
+\]
+\end{minipage}\par
+
+\subsection{Current division in parallel circuits}
+Because the voltage is the same across all parallel branches,
+\[
+I_1=\frac{V}{R_1},\quad I_2=\frac{V}{R_2},\qquad
+I_1:I_2=\frac1{R_1}:\frac1{R_2}.
+\]
+In general, \(I_1:I_2:\cdots:I_n=1/R_1:1/R_2:\cdots:1/R_n\).
+\keyeq{I_k=I\frac{1/R_k}{\sum_{j=1}^{n}1/R_j}}
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{A current of \(6\unit A\) enters a parallel combination of \(3\unit{\Omega}\) and \(6\unit{\Omega}\). Find the branch currents.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (-1.5,1) to[short,i>^=$6\,\mathrm A$] (0,1) node[circ]{} --(0,2) to[R,l=$3\,\Omega$,i>^=$I_1$] (4,2)--(4,1) node[circ]{} --(5,1);
+\draw (0,1)--(0,0) to[R,l_=$6\,\Omega$,i>^=$I_2$] (4,0)--(4,1);
+\end{circuitikz}
+\par}\smallskip
+\[
+\frac{I_1}{I_2}=\frac{6}{3}=2,\qquad I_1+I_2=6.
+\]
+Hence \(I_2=2\unit A\) and \(I_1=4\unit A\).
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{A total current of \(11\unit A\) is divided among three parallel resistors of \(1\unit{\Omega}\), \(2\unit{\Omega}\) and \(3\unit{\Omega}\). Find the current through each.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (-1.5,1.2) to[short,i>^=$11\,\mathrm A$] (0,1.2) node[circ]{} --(0,2.4) to[R,l=$1\,\Omega$,i>^=$I_1$] (4,2.4)--(4,1.2) node[circ]{} --(5,1.2);
+\draw (0,1.2) to[R,l=$2\,\Omega$,i>^=$I_2$] (4,1.2);
+\draw (0,1.2)--(0,0) to[R,l_=$3\,\Omega$,i>^=$I_3$] (4,0)--(4,1.2);
+\end{circuitikz}
+\par}\smallskip
+\[
+I_1:I_2:I_3=1:\frac12:\frac13=6:3:2.
+\]
+Since \(I_1+I_2+I_3=11\unit A\),
+\begin{align*}
+I_1&=\frac{1}{1+\frac12+\frac13}(11)=6\unit A,\\
+I_2&=\frac{\frac12}{11/6}(11)=3\unit A,\\
+I_3&=\frac{\frac13}{11/6}(11)=2\unit A.
+\end{align*}
+\end{minipage}\par
+
+\subsection{Mixed series--parallel networks}
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the current and potential drop in every resistor in the circuit shown below.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0)--(0,2) to[R,l=$4\,\Omega$] (2.8,2) node[circ]{} --(2.8,3.2) to[R,l=$2\,\Omega$] (6.4,3.2)--(6.4,2) node[circ]{} --(7.2,2)--(7.2,0) to[battery1,invert,l_=$10\,\mathrm V$] (0,0);
+\draw (2.8,2) to[R,l=$3\,\Omega$] (6.4,2);
+\draw (2.8,2)--(2.8,.8) to[R,l_=$6\,\Omega$] (6.4,.8)--(6.4,2);
+\end{circuitikz}
+\par}\smallskip
+\begin{align*}
+R_{\mathrm{eq}}&=4+\left(\frac12+\frac13+\frac16\right)^{-1}=4+1=5\unit{\Omega},\\
+I&=\frac{10}{5}=2\unit A.
+\end{align*}
+For the \(4\unit{\Omega}\) resistor, \(I_4=2\unit A\) and \(V_4=2(4)=8\unit V\).
+The voltage across the parallel combination is \(10-8=2\unit V\). By current division,
+\[
+I_2:I_3:I_6=\frac12:\frac13:\frac16=3:2:1.
+\]
+As the total current in this combination is \(2\unit A\),
+\[
+I_2=\frac36(2)=1\unit A,\quad
+I_3=\frac26(2)=\frac23\unit A,\quad
+I_6=\frac16(2)=\frac13\unit A.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the current and potential drop in every resistor in this circuit.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[below left]{$A$} --(-.8,0)--(-.8,2) to[R,l=$12\,\Omega$] (-.8,4)--(0,4) node[above left]{$B$} to[R,l=$3\,\Omega$] (3,4) node[above]{$C$} --(3,4.8) to[R,l=$12\,\Omega$] (6.3,4.8)--(6.3,4) node[above right]{$D$}--(7,4)--(7,0) to[battery1,invert,l_=$10\,\mathrm V$] (0,0);
+\draw (0,0) --(.8,0) to[R,l_=$6\,\Omega$] (.8,4)--(0,4);
+\draw (3,4)--(3,3.1) to[R,l_=$4\,\Omega$] (6.3,3.1)--(6.3,4);
+\end{circuitikz}
+\par}\smallskip
+The \(12\unit{\Omega}\) and \(6\unit{\Omega}\) resistors between \(A\) and \(B\) give \(4\unit{\Omega}\); the \(12\unit{\Omega}\) and \(4\unit{\Omega}\) between \(C\) and \(D\) give \(3\unit{\Omega}\).
+\[
+R_{\mathrm{eq}}=4+3+3=10\unit{\Omega},\qquad I=\frac{10}{10}=1\unit A.
+\]
+The potential differences are \(V_{AB}=4\unit V\), \(V_{BC}=3\unit V\), and \(V_{CD}=3\unit V\).
+\[
+\begin{array}{c|ccccc}
+\text{Resistor} &6\Omega&12\Omega\ (AB)&3\Omega&12\Omega\ (CD)&4\Omega\\ \hline
+I\ (\mathrm A)&2/3&1/3&1&1/4&3/4\\
+V\ (\mathrm V)&4&4&3&3&3
+\end{array}
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the equivalent resistance between terminals \(A\) and \(B\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,2) node[left]{$A$} to[R,l=$2\,\Omega$,o-*] (3,2) node[above]{$C$}
+ to[R,l=$2\,\Omega$] (6,2) node[above]{$D$}
+ to[R,l=$4\,\Omega$] (6,0) node[right]{$E$}
+ to[R,l=$4\,\Omega$] (3,0) node[below]{$F$}
+ to[short,-o] (0,0) node[left]{$B$};
+\draw (3,2) to[R,l_=$3\,\Omega$] (3,0) node[circ]{};
+\draw (3,2) to[R,l=$3\,\Omega$] (6,0) node[circ]{};
+\end{circuitikz}
+\par}\smallskip
+First, the \(CDE\) path has resistance \(2+4=6\unit{\Omega}\). In parallel with the direct \(CE\) resistor, its equivalent resistance is
+\[
+R_{CE}=\frac{6(3)}{6+3}=2\unit{\Omega}.
+\]
+Adding the \(EF\) resistor gives \(2+4=6\unit{\Omega}\); this is in parallel with the direct \(CF\) resistor of \(3\unit{\Omega}\).
+\[
+R_{CF}=\frac{6(3)}{6+3}=2\unit{\Omega}.
+\]
+Finally, add the \(AC\) resistor:
+\keyeq{R_{AB}=2+2=4\unit{\Omega}}
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the equivalent resistance between \(A\) and \(B\) in the following circuit.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[below]{$A$} to[R,l=$2\,\Omega$,o-*] (0,1.6) to[R,l=$7\,\Omega$] (0,4.1) node[circ]{}
+to[R,l=$6\,\Omega$] (3,4.1) node[circ]{} to[R,l=$6\,\Omega$] (6.5,4.1) node[circ]{} --(6.5,0) node[ocirc]{} node[below]{$B$};
+\draw (3,4.1)--(3,5.3) to[R,l=$12\,\Omega$] (6.5,5.3)--(6.5,4.1);
+\draw (0,4.1)--(.6,3) to[R,l=$10\,\Omega$] (6.5,3) node[circ]{};
+\draw (0,1.6) to[R,l=$6\,\Omega$] (6.5,1.6) node[circ]{};
+\end{circuitikz}
+\par}\smallskip
+\begin{align*}
+R_{12}&=\frac{12(6)}{12+6}=4\unit{\Omega},\\
+R_{123}&=4+6=10\unit{\Omega},\\
+R_{1234}&=10\parallel10=5\unit{\Omega},\\
+R_{1\text{--}5}&=5+7=12\unit{\Omega},\\
+R_{1\text{--}6}&=12\parallel6=4\unit{\Omega}.
+\end{align*}
+Here \(R_a\parallel R_b=R_aR_b/(R_a+R_b)\). Including the final series resistor, \(\boxed{R_{\mathrm{eq}}=4+2=6\unit{\Omega}}\).
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the equivalent resistance between \(A\) and \(B\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,3.8) node[left]{$A$} to[R,l=$1\,\Omega$,o-*] (3,3.8) --(6,3.8)
+to[R,l=$2\,\Omega$] (6,2.4) to[R,l=$2\,\Omega$] (6,1) --(6,-.5)
+to[R,l=$2\,\Omega$] (3,-.5)--(3,1.6) to[R,l=$3\,\Omega$] (3,3.8);
+\draw (0,1.6) node[left]{$B$} to[short,o-*] (3,1.6);
+\draw (6,1)--(5,1) to[R,l_=$3\,\Omega$] (5,-.5)--(6,-.5);
+\draw (6,1)--(7,1) to[R,l=$6\,\Omega$] (7,-.5)--(6,-.5);
+\end{circuitikz}
+\par}\smallskip
+The \(3\unit{\Omega}\) and \(6\unit{\Omega}\) resistors on the right are short-circuited by the wire between their terminals. Hence no current flows through them. The three \(2\unit{\Omega}\) resistors are in series, and that combination is in parallel with the vertical \(3\unit{\Omega}\) resistor:
+\[
+R_{AB}=1+(6\parallel3)=1+2=\boxed{3\unit{\Omega}}.
+\]
+\end{minipage}\par
+
+\newpage
+\subsection{Identifying equivalent nodes}
+When two points are connected by an ideal wire, they have the same potential. Redrawing the network according to its nodes often reveals parallel and series combinations that are not immediately apparent.
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find \(R_{AB}\) when each resistor has resistance \(R\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[left]{$A$} to[short,o-*] (1,0) to[R,l=$R$] (3,0) node[circ]{}
+to[R,l=$R$] (5,0) node[circ]{} to[R,l=$R$] (7,0) node[circ]{} to[short,-o] (8,0) node[right]{$B$};
+\draw (1,0)--(1,-.9)--(5,-.9)--(5,0);
+\draw (3,0)--(3,.9)--(7,.9)--(7,0);
+\end{circuitikz}
+\par}\smallskip
+All three resistors are connected between the same two nodes:
+\[
+R_{AB}=\left(\frac1R+\frac1R+\frac1R\right)^{-1}=\boxed{\frac R3}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{All eight resistors in the rectangle have resistance \(R\). Find \(R_{AB}\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[below left]{$A$} --(0,3)
+to[R] (3,3) to[R] (6,3)--(6,0) node[below right]{$B$}
+to[R] (3,0) to[R] (0,0);
+\draw (0,3) to[R] (3,1.5) to[R] (6,0);
+\draw (0,0) to[R] (3,1.5) to[R] (6,3);
+\end{circuitikz}
+\par}\smallskip
+By symmetry the midpoints are equipotential. Equivalently, there are four paths of resistance \(2R\) in parallel (joining their equipotential midpoints does not affect the result).
+\[
+\boxed{R_{AB}=\frac{2R}{4}=\frac R2}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the equivalent resistance from \(A\) to the circular conducting rim \(B\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) circle (2);
+\draw (0,0) node[circ]{} to[R,l=$R$] (0,2) node[circ]{};
+\draw (0,0) to[R,l=$R$] (-2,0) node[circ]{};
+\draw (0,0) to[R,l=$R$] (0,-2) node[circ]{};
+\draw (0,0) to[R,l=$R$,-o] (1.65,0) node[above]{$A$};
+\draw (2,0) node[circ]{} node[right]{$B$};
+\end{circuitikz}
+\par}\smallskip
+The rim is one node. Three resistors are in parallel, and the fourth is in series with them:
+\[
+\boxed{R_{AB}=R+\frac R3=\frac{4R}{3}}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find \(R_{AB}\) for the triangular network, with each resistance equal to \(R\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (-2,0) --(0,3) node[above]{$x$} to[R] (2,0) node[right]{$B$}
+to[R] (-2,0);
+\draw (0,1) node[circ]{} node[below]{$A$} to[R] (0,3);
+\draw (0,1) to[R] (-2,0);
+\draw (0,1) to[R] (2,0);
+\end{circuitikz}
+\par}\smallskip
+The top and lower-left corners are the same node \(x\). Two resistors connect \(A\) to \(x\), two connect \(x\) to \(B\), and one connects \(A\) directly to \(B\).
+\[
+R_{AB}=\left(\frac R2+\frac R2\right)\parallel R
+=\boxed{\frac R2}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the equivalent resistance of the five-resistor network.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[left]{$A$} to[R,l=$6\,\Omega$,o-*] (2.3,0)
+to[R,l=$12\,\Omega$] (4.6,0) node[circ]{} to[R,l=$4\,\Omega$,-o] (7,0) node[right]{$B$};
+\draw (0,0)--(0,1.7) to[R,l=$2\,\Omega$] (2.3,1.7)--(7,1.7)--(7,0);
+\draw (2.3,0)--(2.3,1.7) node[circ]{};
+\draw (0,0)--(0,-1.7)--(4.6,-1.7) node[circ]{} to[R,l_=$1\,\Omega$] (7,-1.7)--(7,0);
+\draw (4.6,0)--(4.6,-1.7);
+\end{circuitikz}
+\par}\smallskip
+All five resistors connect the same pair of nodes:
+\[
+R_{AB}=\left(\frac12+\frac16+\frac1{12}+\frac14+1\right)^{-1}
+=\boxed{\frac12\unit{\Omega}}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the resistance between the centre \(A\) and the conducting rim \(B\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) circle (2);
+\draw (0,0) node[circ]{} node[above right]{$A$} to[R,l=$R$] (0,2);
+\draw (0,0) to[R,l=$2R$] (-2,0);
+\draw (0,0) to[R,l=$2R$] (0,-2);
+\draw (0,0) to[R,l=$R$] (2,0) node[right]{$B$};
+\end{circuitikz}
+\par}\smallskip
+\[
+R_{AB}=\left(\frac1R+\frac1R+\frac1{2R}+\frac1{2R}\right)^{-1}
+=\boxed{\frac R3}.
+\]
+\end{minipage}\par
+
+\subsection{Infinite resistance networks}
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the equivalent resistance of the infinite ladder below.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,2) node[left]{$A$} to[R,l=$R$,o-*] (2.2,2) node[above]{$C$}
+to[R,l=$R$] (4.4,2) node[circ]{} to[R,l=$R$] (6.6,2) node[circ]{}
+to[R,l=$R$] (8.8,2) --(9.2,2) node[right]{$\cdots$};
+\draw (0,0) node[left]{$B$} to[short,o-] (9.2,0) node[right]{$\cdots$};
+\foreach \x in {2.2,4.4,6.6}{\draw (\x,2) to[R,l=$R$] (\x,0) node[circ]{};}
+\draw (2.2,0) node[below]{$D$};
+\end{circuitikz}
+\par}\smallskip
+Let the resistance of the complete infinite network be \(x\). Removing the first repeated section leaves the same infinite network, so the resistance of the remaining ladder is also \(x\).
+\begin{align*}
+R+\frac{Rx}{R+x}&=x,\\
+R^2+2Rx&=Rx+x^2,\\
+x^2-Rx-R^2&=0,\\
+x&=\frac{R\pm\sqrt{R^2+4R^2}}2.
+\end{align*}
+Since a passive resistance must be positive,
+\keyeq{x=\frac{(1+\sqrt5)R}{2}}
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the equivalent resistance of the infinite ladder with a shunt resistor at the input.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,2) node[left]{$A$} to[short,o-*] (1,2) to[R,l=$R$] (3.3,2) node[circ]{}
+to[R,l=$R$] (5.6,2) node[circ]{} to[R,l=$R$] (7.9,2) node[circ]{} --(8.8,2) node[right]{$\cdots$};
+\draw (0,0) node[left]{$B$} to[short,o-] (8.8,0) node[right]{$\cdots$};
+\foreach \x in {1,3.3,5.6,7.9}{\draw (\x,2) to[R,l=$R$] (\x,0) node[circ]{};}
+\end{circuitikz}
+\par}\smallskip
+Let the equivalent resistance be \(x\). The input resistor \(R\) is in parallel with the series combination \(R+x\).
+\begin{align*}
+x&=\frac{R(R+x)}{2R+x},\\
+R^2+Rx&=2Rx+x^2,\\
+x^2+Rx-R^2&=0,\\
+x&=\frac{-R\pm\sqrt{R^2+4R^2}}{2}.
+\end{align*}
+Taking the positive root,
+\keyeq{x=\frac{R(\sqrt5-1)}2}
+\end{minipage}\par
+
+\newpage
+\section{Wheatstone bridge}
+A Wheatstone bridge consists of four resistors forming two branches, with a fifth resistor connecting the intermediate points. A bridge may be balanced or unbalanced.
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[left]{$A$} to[R,l=$R_1$,i>^=$I_1$] (3,2.1) node[above]{$X$}
+to[R,l=$R_3$] (6,0) node[right]{$B$};
+\draw (0,0) to[R,l_=$R_2$,i>_=$I_2$] (3,-2.1) node[below]{$Y$}
+to[R,l_=$R_4$] (6,0);
+\draw (3,2.1) to[R,l=$R_5$] (3,-2.1);
+\draw (0,0)--(-1,0)--(-1,-3) to[battery1,l_=$V$,i<^=$I$] (7,-3)--(7,0)--(6,0);
+\end{circuitikz}
+\par}\smallskip
+In a \textbf{balanced Wheatstone bridge}, there is no current through the middle resistor \(R_5\); thus \(X\) and \(Y\) have equal potentials.
+\keyeq{\frac{R_1}{R_2}=\frac{R_3}{R_4}}
+
+\subsection{Proof of the balance condition}
+Let \(A\) have potential \(V\), \(B\) have potential zero, and \(V_X=V_Y=x\). The upper and lower branches carry currents \(I_1\) and \(I_2\), respectively. By Ohm's law,
+\begin{alignat*}{2}
+V-x&=I_1R_1, &\qquad x&=I_1R_3,\\
+V-x&=I_2R_2, & x&=I_2R_4.
+\end{alignat*}
+Dividing the corresponding equations,
+\[
+\frac{I_2}{I_1}=\frac{R_1}{R_2},\qquad
+\frac{I_2}{I_1}=\frac{R_3}{R_4}.
+\]
+Hence \(\boxed{R_1/R_2=R_3/R_4}\), as required.
+\note{When the bridge is balanced, the middle resistor can be omitted in calculating the equivalent resistance. The two remaining series branches are in parallel.}
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find \(R_{AB}\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,1.2) node[left]{$A$} --(0,2.4) to[R,l=$2\,\Omega$] (3,2.4)
+to[R,l=$4\,\Omega$] (6,2.4)--(6,1.2) node[right]{$B$} --(6,0)
+to[R,l=$2\,\Omega$] (3,0) to[R,l=$1\,\Omega$] (0,0)--(0,1.2);
+\draw (3,2.4) to[R,l=$3\,\Omega$] (3,0);
+\end{circuitikz}
+\par}\smallskip
+Since \(2/1=4/2\), the bridge is balanced and no current flows through the \(3\unit{\Omega}\) resistor:
+\[
+R_{AB}=6\parallel3=\boxed{2\unit{\Omega}}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find \(R_{AB}\) when every resistor is \(R\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[left]{$A$} to[R,l=$R$,o-*] (2.5,0) node[below]{$X$}
+to[R,l=$R$] (5,0) node[circ]{} node[above]{$Y$} to[R,l=$R$,-o] (7.5,0) node[right]{$B$};
+\draw (2.5,0)--(2.5,1.5) to[R,l=$R$] (7.5,1.5)--(7.5,0);
+\draw (0,0)--(0,-1.5) to[R,l_=$R$] (5,-1.5)--(5,0);
+\end{circuitikz}
+\par}\smallskip
+Redrawing reveals a balanced bridge: \(V_X=V_Y\). The resistor \(XY\) carries no current, leaving two branches of \(2R\) in parallel.
+\[
+\boxed{R_{AB}=2R\parallel2R=R}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the equivalent resistance for the following network of equal resistors.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,3) node[left]{$A$} to[short,o-*] (1,3) to[R,l=$R$] (6,3) --(6,1.8) node[circ]{}
+to[R,l=$R$] (6,0) --(0,0) node[ocirc]{} node[left]{$B$};
+\draw (1,3)--(1,1.8) node[circ]{} to[R,l=$R$] (3.5,1.8) node[circ]{} to[R,l=$R$] (6,1.8);
+\draw (1,1.8) to[R,l=$R$] (1,0) node[circ]{};
+\draw (3.5,1.8) to[R,l=$R$] (3.5,0) node[circ]{};
+\end{circuitikz}
+\par}\smallskip
+Four resistors form a balanced Wheatstone bridge with the fifth connecting the equipotential middle nodes. The sixth is directly between \(A\) and \(B\). Therefore,
+\[
+\boxed{R_{AB}=2R\parallel2R\parallel R=\frac R2}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the equivalent resistance of the following network containing resistors \(2R\) and \(r\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0)--(0,3.6) to[R,l=$2R$] (3,3.6) to[R,l=$2R$] (6,3.6)--(6,0)
+to[R,l=$2R$] (3,0) to[R,l=$2R$] (0,0);
+\draw (0,1.8) node[left]{$A$} to[R,l=$r$] (3,1.8) node[circ]{} to[R,l=$r$] (6,1.8) node[right]{$B$};
+\draw (3,3.6) to[R,l=$2R$] (3,1.8) to[R,l=$2R$] (3,0);
+\end{circuitikz}
+\par}\smallskip
+By symmetry, the upper and lower midpoints are equipotential, so they may be joined. The paired \(2R\) resistors then become \(R\), giving a balanced bridge with two arms of \(R\) and two of \(r\). Removing the middle resistor leaves \(2R\) and \(2r\) in parallel:
+\[
+\boxed{R_{AB}=\frac{2Rr}{R+r}}.
+\]
+\textbf{Alternative method.} The upper and lower Wheatstone bridges are both balanced. Remove the vertical resistors, leaving three parallel branches of \(4R\), \(2r\), and \(4R\):
+\[
+R_{AB}=\left(\frac1{4R}+\frac1{2r}+\frac1{4R}\right)^{-1}
+=\frac{2Rr}{R+r}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Which statements about the circuit below are correct?}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[left]{$A$} to[R,l=$2\,\Omega$] (2,1.7) node[above]{$P$}
+to[R,l=$2\,\Omega$,i>^=$I_2$] (5.5,1.7) node[above]{$S$} to[R,l=$2\,\Omega$] (7.5,0) node[right]{$B$};
+\draw (0,0) to[R,l_=$4\,\Omega$] (2,-1.7) node[below]{$Q$}
+to[R,l_=$4\,\Omega$] (5.5,-1.7) node[below]{$T$} to[R,l_=$4\,\Omega$] (7.5,0);
+\draw (2,1.7) to[R,l=$1\,\Omega$] (2,-1.7);
+\draw (5.5,1.7) to[R,l=$1\,\Omega$] (5.5,-1.7);
+\draw (0,0)--(-.7,0)--(-.7,-3) to[battery1,l_=$12\,\mathrm V$,i<^=$I_1$] (8.2,-3)--(8.2,0)--(7.5,0);
+\end{circuitikz}
+\par}\smallskip
+\begin{enumerate}[label=(\alph*)]
+\item No current flows through branch \(PQ\).
+\item \(I_1=3\unit{A}\).
+\item The potential at \(S\) is less than that at \(Q\).
+\item \(I_2=2\unit{A}\).
+\end{enumerate}
+This is an extended balanced Wheatstone bridge. The ratios \(2/4\) are identical in all corresponding sections, so no current flows in \(PQ\) or \(ST\). The upper and lower branches are \(6\unit{\Omega}\) and \(12\unit{\Omega}\), respectively:
+\[
+R_{\mathrm{eq}}=6\parallel12=4\unit{\Omega},\quad
+I_1=\frac{12}{4}=3\unit{A},\quad I_2=\frac{12}{6}=2\unit{A}.
+\]
+Taking \(V_B=0\), \(V_P=V_Q=8\unit{V}\) and \(V_S=V_T=4\unit{V}\). Thus \(V_S<V_Q\).
+\textbf{All four statements are correct.}
+\end{minipage}\par
+
+\newpage
+\section{Symmetry rules}
+\subsection{Mirror symmetry}
+If reflection across a line interchanges the two terminals and leaves the network unchanged, all points on the mirror line have the same potential: the average of the terminal potentials. No current flows through resistors joining points on this line. Such a connection can be removed without changing \(R_{\mathrm{eq}}\).
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0)--(0,2) to[R,l=$2R$] (3,2) to[R,l=$2R$] (6,2)--(6,0)
+to[R,l=$R$] (3,0) to[R,l=$R$] (0,0);
+\draw (0,1) node[left]{$A\ (+)$};
+\draw (6,1) node[right]{$B\ (-)$};
+\draw (3,0) to[R,l=$r$] (3,2);
+\draw[dashed,muted] (3,-.6)--(3,2.7) node[above]{Mirror};
+\end{circuitikz}
+\par}\smallskip
+This is another way to recognize a balanced Wheatstone bridge.
+
+\subsection{Folding symmetry}
+Draw an axis through the two terminals. If folding the network along this axis brings identical resistors and nodes into coincidence, corresponding points on the two sides have the same potential. Equipotential points may be joined or the duplicate branches folded together.
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0)--(0,2) to[R,l=$R$] (3,2) to[R,l=$2R$] (6,2)--(6,0) to[R,l=$2R$] (3,0) to[R,l=$R$] (0,0);
+\draw (3,2) to[R,l=$r$] (3,0);
+\draw (-.8,1) node[left]{$A$} --(0,1);
+\draw (6,1)--(6.8,1) node[right]{$B$};
+\draw[dashed,muted] (0,1)--(6,1);
+\end{circuitikz}
+\par}\smallskip
+When folding, each pair of corresponding identical resistors \(R\) becomes \(R/2\), because they are in parallel. Resistors that connect equipotential points carry no current.
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find \(R_{AB}\) in the triangular network, with every resistor equal to \(r\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[left]{$A$} to[R,l=$r$] (1.5,2.3) to[R,l=$r$] (3,4.6)
+to[R,l=$r$] (4.5,2.3) to[R,l=$r$] (6,0) node[right]{$B$}
+to[R,l=$r$] (3,0) node[below]{$C$} to[R,l=$r$] (0,0);
+\draw (1.5,2.3) to[R,l=$r$] (3,0) to[R,l=$r$] (4.5,2.3);
+\end{circuitikz}
+\par}\smallskip
+By mirror symmetry, the apex and \(C\) have the same potential. The two inward resistors form another route between the side midpoints; the bottom midpoint can be split into two equipotential nodes, one for each route. Thus the upper path becomes \(r+(2r\parallel2r)+r=3r\), in parallel with the bottom \(2r\):
+\[
+\boxed{R_{AB}=3r\parallel2r=\frac{6r}{5}}.
+\]
+\note{The two inner resistors cannot both be deleted: their junction is equipotential with the apex, not with the side midpoints.}
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{All eight resistors in the diamond are \(r\). Find \(R_{AB}\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[left]{$A$} to[R,l=$r$] (3,2.5) to[R,l=$r$] (6,0) node[right]{$B$}
+to[R,l=$r$] (3,-2.5) to[R,l=$r$] (0,0);
+\draw (0,0) to[R,l=$r$] (3,0) to[R,l=$r$] (6,0);
+\draw (3,2.5) to[R,l=$r$] (3,0) node[circ]{} to[R,l=$r$] (3,-2.5);
+\end{circuitikz}
+\par}\smallskip
+The vertical resistors connect points on the mirror line, so they carry no current. The three branches are each \(2r\):
+\[
+\boxed{R_{AB}=\frac{2r}{3}}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find \(R_{AB}\) for the square network, with each resistor equal to \(r\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) to[R,l=$r$] (0,2.2) node[left]{$A$} to[R,l=$r$] (0,4.4)
+to[R,l=$r$] (3,4.4) to[R,l=$r$] (6,4.4) to[R,l=$r$] (6,2.2) node[right]{$B$}
+to[R,l=$r$] (6,0) to[R,l=$r$] (3,0) to[R,l=$r$] (0,0);
+\foreach \x/\y in {0/0,0/4.4,6/0,6/4.4}{\draw (\x,\y) to[R,l=$r$] (3,2.2);}
+\draw (3,2.2) node[circ]{};
+\draw[dashed,muted] (-.45,2.2)--(6.45,2.2);
+\end{circuitikz}
+\par}\smallskip
+Fold horizontally: each corresponding pair of resistors becomes \(r/2\). The two paths between the folded left and right corners each have resistance \(r\); together they give \(r/2\). Add the two outer series resistances:
+\[
+\boxed{R_{AB}=\frac r2+\frac r2+\frac r2=\frac{3r}{2}}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the equivalent resistance between the two apexes of the nested triangles. All resistors are \(R\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (-3,0) to[R] (0,4.8) node[above]{$B$} to[R] (3,0) to[R] (-3,0);
+\draw (-1.5,1) to[R] (0,3.2) node[above right]{$A$} to[R] (1.5,1) to[R] (-1.5,1);
+\draw (-3,0) to[R] (-1.5,1);
+\draw (3,0) to[R] (1.5,1);
+\draw (0,3.2) to[R] (0,4.8);
+\end{circuitikz}
+\par}\smallskip
+The left and right corners of each triangle are equipotential, so the horizontal resistors carry no current. From \(A\) to the outer corners there are two paths of \(2R\) in parallel. From the outer corners to \(B\) are two \(R\)'s in parallel. This path is in parallel with the direct \(AB\) resistor:
+\[
+\boxed{R_{AB}=R\parallel\left(R+\frac R2\right)=\frac{3R}{5}}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{All twelve resistors in the square below are \(R\). Find \(R_{AB}\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[below left]{$A$} to[R,l=$R$] (0,2.2) to[R,l=$R$] (0,4.4)
+to[R,l=$R$] (3,4.4) to[R,l=$R$] (6,4.4) to[R,l=$R$] (6,2.2)
+to[R,l=$R$] (6,0) node[below right]{$B$} to[R,l=$R$] (3,0) to[R,l=$R$] (0,0);
+\foreach \x/\y in {0/0,0/4.4,6/0,6/4.4}{\draw (\x,\y) to[R,l=$R$] (3,2.2);}
+\draw (3,2.2) node[circ]{};
+\draw[dashed,muted] (3,-.4)--(3,4.8);
+\end{circuitikz}
+\par}\smallskip
+The midpoints on the vertical mirror line are equipotential. Split the centre into two equipotential nodes, one for the upper and one for the lower pair of diagonal resistors. Across the top, \(2R\parallel2R=R\); across the bottom, \(2R\parallel2R=R\). The upper route therefore has resistance \(2R+R+2R=5R\).
+\[
+\boxed{R_{AB}=5R\parallel R=\frac{5R}{6}}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the equivalent resistance of the following symmetric lattice, with every resistor equal to \(R\).}
+\par\smallskip{\centering
+\begin{circuitikz}[scale=.92]
+\coordinate (A) at (0,0); \coordinate (B) at (9,0);
+\coordinate (X) at (1.5,1.5); \coordinate (Y) at (3,3);
+\coordinate (Z) at (4.5,1.5); \coordinate (U) at (6,3);
+\coordinate (W) at (7.5,1.5); \coordinate (M) at (3,0); \coordinate (N) at (6,0);
+\coordinate (x) at (1.5,-1.5); \coordinate (y) at (3,-3);
+\coordinate (z) at (4.5,-1.5); \coordinate (u) at (6,-3); \coordinate (w) at (7.5,-1.5);
+\foreach \p/\q in {A/X,X/Y,Y/Z,X/M,M/Z,Z/U,U/W,Z/N,N/W,W/B,A/x,x/y,y/z,x/M,M/z,z/u,u/w,z/N,N/w,w/B}
+{\draw (\p) to[R] (\q);}
+\draw (A) node[left]{$A$}; \draw (B) node[right]{$B$};
+\draw[dashed,muted] (0,0)--(9,0);
+\end{circuitikz}
+\par}\smallskip
+Fold the network about the horizontal axis through the terminals. Every corresponding pair of resistors becomes \(R/2\). Each diamond in the folded network has two paths of \(R\), giving a resistance \(R/2\).
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[left]{$A$} to[R,l=$R/2$] (2,0)
+to[R,l=$R$] (5,0) to[R,l=$R$] (8,0) to[R,l=$R/2$] (10,0) node[right]{$B$};
+\draw (2,0)--(2,1.3) to[R,l=$R$] (5,1.3)--(5,0);
+\draw (5,0)--(5,1.3) to[R,l=$R$] (8,1.3)--(8,0);
+\end{circuitikz}
+\par}\smallskip
+\[
+R_{AB}=\frac R2+\frac R2+\frac R2+\frac R2=\boxed{2R}.
+\]
+\end{minipage}\par
+
+\newpage
+\section{Cells, EMF, internal resistance and terminal voltage}
+\subsection{Definitions}
+\textbf{Cell.} A cell provides electrical energy to the circuit elements. It does not produce charge; instead, it maintains a potential difference that causes charges to move through a closed circuit.
+
+\textbf{Electromotive force (EMF), \(\mathcal E\).} The potential difference between the two electrodes of a cell when no current flows (open circuit). It is the energy supplied by the cell per unit charge.
+
+\textbf{Internal resistance, \(r\).} The opposition to current flow inside a cell due to its electrolyte, electrodes and other internal processes.
+
+\textbf{Terminal voltage, \(V\).} The potential difference across the two terminals of the cell, including when current is drawn from it.
+
+\subsection{Relation between EMF, internal resistance and terminal voltage}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[left]{$A$} to[battery1,l_=$\mathcal E$,o-] (3,0) to[R,l=$r$,i<^=$I$,-o] (6,0) node[right]{$B$};
+\draw (0,0) node[above]{$V_A$}; \draw (6,0) node[above]{$V_B$};
+\end{circuitikz}
+\par}\smallskip
+Moving from \(B\) to \(A\), the potential falls by \(Ir\) across the internal resistor and rises by \(\mathcal E\) across the cell. A change from high to low potential is negative, and a change from low to high is positive.
+\begin{align*}
+V_B-Ir+\mathcal E&=V_A,\\
+V_A-V_B&=\mathcal E-Ir.
+\end{align*}
+\keyeq{V=\mathcal E-Ir}
+If an external resistance \(R\) is connected to the cell, \(V=IR\).
+\[
+IR=\mathcal E-Ir
+\quad\Longrightarrow\quad
+\boxed{I=\frac{\mathcal E}{R+r}}.
+\]
+
+\subsection{Factors affecting internal resistance}
+\begin{itemize}
+\item Area of the electrodes: a larger area generally reduces \(r\).
+\item Distance between electrodes: a greater distance generally increases \(r\).
+\item Concentration of the electrolyte: changes the conductivity, and thus \(r\); increasing concentration often reduces \(r\) in dilute electrolytes, but the relationship need not be monotonic.
+\item Temperature: increasing temperature generally reduces \(r\) in an electrolyte within its normal operating range.
+\end{itemize}
+
+\newpage
+\section{Kirchhoff's laws}
+\subsection{Kirchhoff's current law (KCL)}
+At any junction, the sum of currents entering the junction is equal to the sum of currents leaving it.
+\keyeq{\sum I=0}
+Here the currents are signed according to their directions. This law follows from conservation of charge.
+
+\subsection{Kirchhoff's voltage law (KVL)}
+The algebraic sum of changes in potential around any closed loop is zero.
+\keyeq{\sum \Delta V=0}
+
+This law follows from conservation of energy: after going around a closed loop the potential returns to its original value.
+
+\subsection{How to apply Kirchhoff's laws}
+\begin{enumerate}
+\item Assign a direction to the current from one or more cells. Use KCL to express the distribution of currents at junctions.
+\item Choose a closed loop (or several independent closed loops). A loop can include any number of cells, resistors, capacitors, and other elements.
+\item Choose a direction of traversal, clockwise or anticlockwise, independently of the assumed current directions.
+\item Write the potential change across each element and set their algebraic sum equal to zero.
+\end{enumerate}
+\par\smallskip{\centering
+\begin{tabular}{ll}
+\toprule
+Traversal & Potential change\\
+\midrule
+Across a resistor in the direction of current & \(-IR\)\\
+Across a resistor against the current & \(+IR\)\\
+Across a cell from negative to positive terminal & \(+\mathcal E\)\\
+Across a cell from positive to negative terminal & \(-\mathcal E\)\\
+\bottomrule
+\end{tabular}
+\par}\smallskip
+\note{Conventional current flows from higher to lower potential through a passive resistor. Inside a cell delivering energy, it is driven from lower to higher potential. A negative value for an assumed current means that the actual direction is opposite to the assumed direction.}
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the current in each resistor.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[below left]{$A$} --(0,2) node[above left]{$B$} to[R,l=$2\,\Omega$,i>^=$I$] (4,2) node[above right]{$C$}
+to[R,l=$3\,\Omega$] (4,0) node[below right]{$D$};
+\draw (0,0) to[battery1,l_=$10\,\mathrm V$] (4,0);
+\end{circuitikz}
+\par}\smallskip
+Apply KVL around loop \(ABCDA\):
+\[
+10-2I-3I=0\quad\Longrightarrow\quad \boxed{I=2\unit{A}}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the current in the circuit with two opposing cells.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[below left]{$A$} to[battery1,l_=$4\,\mathrm V$,invert] (0,1.5)
+to[R,l_=$2\,\Omega$] (0,3) node[above left]{$B$}
+to[R,l=$1\,\Omega$,i<^=$I$] (4,3) node[above right]{$C$}
+to[R,l=$2\,\Omega$] (4,1.5) to[battery1,l=$10\,\mathrm V$] (4,0) node[below right]{$D$}
+to[R,l=$1\,\Omega$] (0,0);
+\end{circuitikz}
+\par}\smallskip
+Traverse \(DCBAD\), in the assumed direction of current:
+\[
+10-2I-I-2I-4-I=0
+\quad\Longrightarrow\quad \boxed{I=1\unit{A}}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the current through each resistor in the two-loop network.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,3.5) node[above left]{$A$} to[R,l=$10\,\Omega$,i>^=$I$] (3.7,3.5) node[above]{$B$}
+to[R,l=$10\,\Omega$,i>^=$I_1$] (7.4,3.5) node[above right]{$E$}
+to[battery1,l=$20\,\mathrm V$] (7.4,0) node[below right]{$F$} --
+(3.7,0) node[below]{$C$} -- (0,0) node[below left]{$D$};
+\draw (0,3.5) to[battery1,l_=$20\,\mathrm V$] (0,0);
+\draw (3.7,3.5) to[R,l=$10\,\Omega$,i>^=$I-I_1$] (3.7,1.6)
+to[battery1,l=$10\,\mathrm V$] (3.7,0);
+\end{circuitikz}
+\par}\smallskip
+For loop \(ABCDA\),
+\begin{align*}
+-10I-10(I-I_1)-10+20&=0,\\
+2I&=I_1+1. \tag{1}
+\end{align*}
+For loop \(BEFCB\),
+\begin{align*}
+-10I_1-20+10+10(I-I_1)&=0,\\
+2I_1&=I-1. \tag{2}
+\end{align*}
+From (1) and (2), \(4I=I-1+2\), hence
+\[
+\boxed{I=\frac13\unit{A},\qquad I_1=-\frac13\unit{A},\qquad I-I_1=\frac23\unit{A}}.
+\]
+The right-hand current is opposite to its assumed direction.
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the current through the \(1\unit{\Omega}\) resistor.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,3) node[above left]{$A$} to[battery1,l=$6\,\mathrm V$,i<^=$I$] (3.5,3) node[above]{$P$}
+to[R,l=$2\,\Omega$,i<^=$I_1$] (7,3) node[above right]{$C$}
+to[battery1,l=$9\,\mathrm V$] (7,0) node[below right]{$D$}
+to[R,l=$3\,\Omega$] (3.5,0) node[below]{$Q$}
+to[R,l=$3\,\Omega$] (0,0) node[below left]{$B$} --(0,3);
+\draw (3.5,0) to[R,l=$1\,\Omega$,i>^=$I-I_1$] (3.5,3);
+\end{circuitikz}
+\par}\smallskip
+For loop \(ABQPA\),
+\[
+-3I-(I-I_1)+6=0 \quad\Longrightarrow\quad 4I=I_1+6. \tag{1}
+\]
+For loop \(PQDCP\),
+\[
+(I-I_1)-3I_1+9-2I_1=0
+\quad\Longrightarrow\quad I_1=\frac{I+9}{6}. \tag{2}
+\]
+Substitute (2) into (1):
+\begin{align*}
+4I&=\frac{I+9}{6}+6,\\
+23I&=45,\\
+I&=\frac{45}{23}\unit{A}, \qquad I_1=\frac{42}{23}\unit{A}.
+\end{align*}
+Thus the current through \(1\unit{\Omega}\) is
+\[
+\boxed{I-I_1=\frac3{23}\unit{A}\quad\text{from }Q\text{ to }P}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the current in each resistor of the three-loop circuit.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,2.5) node[above]{$A$} to[battery1,l=$2\,\mathrm V$] (3,2.5) node[above]{$D$}
+to[battery1,l=$2\,\mathrm V$] (6,2.5) node[above]{$E$}
+to[battery1,l=$2\,\mathrm V$] (9,2.5) node[above]{$H$};
+\draw (0,2.5)--(0,0) node[below]{$B$}
+to[battery1,l_=$2\,\mathrm V$] (3,0) node[below]{$C$}
+to[battery1,l_=$2\,\mathrm V$] (6,0) node[below]{$F$}
+to[battery1,l_=$2\,\mathrm V$] (9,0) node[below]{$G$};
+\draw (3,0) to[R,l=$1\,\Omega$,i>^=$I-I_1$] (3,2.5);
+\draw (6,0) to[R,l=$1\,\Omega$,i>^=$I_1-I_2$] (6,2.5);
+\draw (9,0) to[R,l=$1\,\Omega$,i>^=$I_2$] (9,2.5);
+\end{circuitikz}
+\par}\smallskip
+Assume anticlockwise mesh currents \(I,I_1,I_2\).
+\begin{align*}
+ABCDA:\quad -2-(I-I_1)+2&=0 \ \Longrightarrow I=I_1,\\
+DCFED:\quad (I-I_1)-2-(I_1-I_2)+2&=0 \ \Longrightarrow I-2I_1+I_2=0,\\
+EFGHE:\quad (I_1-I_2)-2-I_2+2&=0 \ \Longrightarrow I_1=2I_2.
+\end{align*}
+The first two equations give \(I=I_1=I_2\); combining with the third gives \(I=I_1=I_2=0\). Thus the current through every resistor is \(\boxed{0\unit{A}}\).
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the current through each resistor in the diamond circuit.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[left]{$A$} to[R,l=$4\,\Omega$,i>^=$I_1$] (4,2.7) node[above]{$B$}
+to[battery1,l=$5\,\mathrm V$,i>^=$I_1-I_2$] (7,0) --(4,-2.7) node[below]{$D$};
+\draw (0,0) to[R,l_=$4\,\Omega$,i>_=$I-I_1$] (4,-2.7);
+\draw (4,2.7) to[R,l=$2\,\Omega$,i>^=$I_2$] (4,0) node[circ]{} node[right]{$C$};
+\draw (4,-2.7) to[R,l=$2\,\Omega$,i>^=$I-I_2$] (4,0);
+\draw (0,0) to[battery1,l_=$10\,\mathrm V$] (2,0) to[R,l=$1\,\Omega$,i<^=$I$] (4,0);
+\end{circuitikz}
+\par}\smallskip
+Applying KVL to the three independent loops,
+\begin{align*}
+ABCA:\quad -4I_1-2I_2-I+10&=0,\\
+I+2I_2+4I_1&=10; \tag{1}\\
+ADCA:\quad -4(I-I_1)-2(I-I_2)-I+10&=0,\\
+7I-2I_2-4I_1&=10; \tag{2}\\
+BCDB:\quad -2I_2+2(I-I_2)+5&=0,\\
+2I_2-I&=\frac52. \tag{3}
+\end{align*}
+Adding equations (1) and (2), \(8I=20\), so \(I=5/2\unit{A}\). From (3), \(I_2=5/2\unit{A}\). Substituting in (1) gives \(I_1=5/8\unit{A}\).
+\par\smallskip{\centering
+\begin{tabular}{ll}
+\toprule
+Resistor & Current\\
+\midrule
+Middle \(1\unit{\Omega}\) & \(I=2.5\unit{A}\)\\
+Upper \(4\unit{\Omega}\) & \(I_1=0.625\unit{A}\)\\
+Upper \(2\unit{\Omega}\) & \(I_2=2.5\unit{A}\)\\
+Lower \(4\unit{\Omega}\) & \(I-I_1=1.875\unit{A}\)\\
+Lower \(2\unit{\Omega}\) & \(I-I_2=0\unit{A}\)\\
+\bottomrule
+\end{tabular}
+\par}\smallskip
+\end{minipage}\par
+
+\subsection{Potential difference between two points}
+Choose any continuous path from \(A\) to \(B\), adding the signed changes in potential along that path. The path need not itself be a closed loop.
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find \(V_A-V_B\). The current is \(2\unit{A}\) from \(B\) to \(A\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[left]{$A$} to[battery1,l_=$5\,\mathrm V$,o-] (2,0) to[R,l=$2\,\Omega$] (4,0)
+to[battery1,l_=$10\,\mathrm V$] (6,0) to[R,l=$1\,\Omega$,i<^=$2\,\mathrm A$,-o] (8.5,0) node[right]{$B$};
+\end{circuitikz}
+\par}\smallskip
+\[
+V_A-5+2(2)-10+2(1)=V_B
+\quad\Longrightarrow\quad \boxed{V_A-V_B=9\unit{V}}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find \(V_A-V_B\) when current \(1\unit{A}\) flows from \(B\) to \(A\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[left]{$A$} to[battery1,l_=$10\,\mathrm V$,o-] (2,0) to[R,l=$3\,\Omega$] (4,0)
+to[battery1,l_=$12\,\mathrm V$,invert] (6,0) to[R,l=$2\,\Omega$,i<^=$1\,\mathrm A$,-o] (8.5,0) node[right]{$B$};
+\end{circuitikz}
+\par}\smallskip
+\[
+V_A-10+3+12+2=V_B
+\quad\Longrightarrow\quad \boxed{V_A-V_B=-7\unit{V}}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the potential difference between \(A\) and \(B\).}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[left]{$A$} --(0,1.2) to[battery1,l=$6\,\mathrm V$] (3,1.2)
+to[R,l=$1\,\Omega$,i<^=$I$] (6,1.2)--(6,0) node[right]{$B$} --(6,-1.2);
+\draw (0,0)--(0,-1.2) to[battery1,l_=$3\,\mathrm V$] (3,-1.2)
+to[R,l_=$2\,\Omega$,i>^=$I$] (6,-1.2);
+\end{circuitikz}
+\par}\smallskip
+Along the upper path, \(V_A-V_B=6-I\). Along the lower path, \(V_A-V_B=3+2I\).
+\[
+6-I=3+2I\quad\Longrightarrow\quad I=1\unit{A},\qquad
+\boxed{V_A-V_B=5\unit{V}}.
+\]
+\end{minipage}\par
+
+\newpage
+\section{Combination of cells}
+\subsection{Cells in series}
+When the negative terminal of one cell is connected to the positive terminal of the next, their EMFs add (aiding polarity).
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) to[battery1,l_=$\mathcal E_1$] (2,0) to[R,l=$r_1$] (4,0)
+to[battery1,l_=$\mathcal E_2$] (6,0) to[R,l=$r_2$] (8,0);
+\end{circuitikz}
+\par}\smallskip
+\keyeq{\mathcal E_{\mathrm{eq}}=\mathcal E_1+\mathcal E_2,\qquad r_{\mathrm{eq}}=r_1+r_2}
+When one cell is reversed, the EMFs oppose each other, but the internal resistances still add.
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) to[battery1,l_=$\mathcal E_1$] (2,0) to[R,l=$r_1$] (4,0)
+to[battery1,l_=$\mathcal E_2$,invert] (6,0) to[R,l=$r_2$] (8,0);
+\end{circuitikz}
+\par}\smallskip
+\keyeq{\mathcal E_{\mathrm{eq}}=\mathcal E_1-\mathcal E_2,\qquad r_{\mathrm{eq}}=r_1+r_2}
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the equivalent EMF and internal resistance of three cells in series.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) to[battery1,l_=$6\,\mathrm V$] (1.7,0) to[R,l=$1\,\Omega$] (3.4,0)
+to[battery1,l_=$4\,\mathrm V$] (5.1,0) to[R,l=$2\,\Omega$] (6.8,0)
+to[battery1,l_=$3\,\mathrm V$,invert] (8.5,0) to[R,l=$1\,\Omega$] (10.2,0);
+\end{circuitikz}
+\par}\smallskip
+\[
+\boxed{\mathcal E_{\mathrm{eq}}=6+4-3=7\unit{V},\quad r_{\mathrm{eq}}=1+2+1=4\unit{\Omega}}.
+\]
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{There are \(n\) cells, each with EMF \(\mathcal E\) and internal resistance \(r\), connected in series with external resistance \(R\). If \(m\) cells are reversed, find the current in the external resistor.}
+The net EMF is
+\[
+\mathcal E_{\mathrm{eq}}=(n-m)\mathcal E-m\mathcal E=(n-2m)\mathcal E.
+\]
+All internal resistances remain in series, so \(r_{\mathrm{eq}}=nr\). Hence,
+\keyeq{I=\frac{(n-2m)\mathcal E}{R+nr}}
+\end{minipage}\par
+
+\newpage
+\subsection{Cells in parallel}
+When the positive terminals are connected together and the negative terminals are connected together, the cells have the same polarity.
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0)--(0,1.2) to[battery1,l=$\mathcal E_1$] (3,1.2) to[R,l=$r_1$] (6,1.2)--(6,-1.2);
+\draw (0,0)--(0,-1.2) to[battery1,l_=$\mathcal E_2$] (3,-1.2) to[R,l_=$r_2$] (6,-1.2);
+\draw (-.7,0)--(0,0); \draw (6,0)--(6.7,0);
+\end{circuitikz}
+\par}\smallskip
+\keyeq{\mathcal E_{\mathrm{eq}}=\frac{\mathcal E_1/r_1+\mathcal E_2/r_2}{1/r_1+1/r_2},\qquad
+\frac1{r_{\mathrm{eq}}}=\frac1{r_1}+\frac1{r_2}}
+For opposite polarity, use the negative sign for the reversed EMF:
+\[
+\boxed{\mathcal E_{\mathrm{eq}}=\frac{\mathcal E_1/r_1-\mathcal E_2/r_2}{1/r_1+1/r_2}},
+\qquad r_{\mathrm{eq}}=r_1\parallel r_2.
+\]
+
+\par\noindent\begin{minipage}{\linewidth}
+\example{Find the equivalent EMF and internal resistance of the parallel combination.}
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,-1.8)--(0,1.8) to[battery1,l=$9\,\mathrm V$] (3,1.8) to[R,l=$3\,\Omega$] (6,1.8)--(6,-1.8);
+\draw (0,0) to[battery1,l=$3\,\mathrm V$,invert] (3,0) to[R,l=$3\,\Omega$] (6,0);
+\draw (0,-1.8) to[battery1,l_=$6\,\mathrm V$] (3,-1.8) to[R,l_=$3\,\Omega$] (6,-1.8);
+\end{circuitikz}
+\par}\smallskip
+\[
+\mathcal E_{\mathrm{eq}}=\frac{9/3-3/3+6/3}{1/3+1/3+1/3}
+=\boxed{4\unit{V}},\qquad r_{\mathrm{eq}}=\boxed{1\unit{\Omega}}.
+\]
+\end{minipage}\par
+
+For \(n\) identical cells in parallel, each with EMF \(\mathcal E\) and internal resistance \(r\),
+\[
+\mathcal E_{\mathrm{eq}}=\frac{n\mathcal E/r}{n/r}=\mathcal E.
+\]
+\keyeq{\mathcal E_{\mathrm{eq}}=\mathcal E,\qquad r_{\mathrm{eq}}=\frac rn}
+
+\newpage
+\subsection{Mixed combination of cells}
+Consider \(m\) parallel rows, each containing \(n\) identical cells in series. Each cell has EMF \(\mathcal E\) and internal resistance \(r\). Let the external resistance be \(R\).
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0)--(0,3.2);
+\draw (8,0)--(8,3.2);
+\foreach \y in {0,1.6,3.2}{
+\draw (0,\y) to[battery1,l=$\mathcal E$] (1.4,\y) to[R,l=$r$] (2.8,\y)
+--(3.3,\y) (3.3,\y) node[right]{$\cdots$} (4.5,\y) --(5.2,\y)
+to[battery1,l=$\mathcal E$] (6.6,\y) to[R,l=$r$] (8,\y);}
+\draw (0,0)--(0,-1.7) to[R,l_=$R$] (8,-1.7)--(8,0);
+\draw[<->,muted] (-.6,0)--(-.6,3.2) node[midway,left]{$m$ rows};
+\end{circuitikz}
+\par}\smallskip
+\begin{enumerate}[label=(\roman*)]
+\item The EMF of one row is \(n\mathcal E\). Placing identical rows in parallel does not change their EMF:
+\[
+\boxed{\mathcal E_{\mathrm{eq}}=n\mathcal E}.
+\]
+\item One row has resistance \(nr\). The \(m\) rows are in parallel:
+\[
+\boxed{r_{\mathrm{eq}}=\frac{nr}{m}}.
+\]
+\item The current through the external resistor is
+\[
+\boxed{I=\frac{n\mathcal E}{R+nr/m}=\frac{mn\mathcal E}{nr+mR}}.
+\]
+\item For a fixed total number of cells \(N=mn\), find the arrangement that maximizes \(I\). The numerator is constant. Write the denominator as
+\[
+nr+mR=(\sqrt{nr}-\sqrt{mR})^2+2\sqrt{nmrR}.
+\]
+Since \(nm=N\) is fixed, the second term is constant and the first term is nonnegative. The denominator is minimized when
+\[
+\sqrt{nr}=\sqrt{mR}
+\quad\Longrightarrow\quad
+\boxed{R=\frac{nr}{m}=r_{\mathrm{eq}}}.
+\]
+Thus for a fixed number of cells, current is maximized when external resistance equals the equivalent internal resistance, provided that such an integer arrangement is possible.
+\item With \(nr=mR\), the maximum current is
+\[
+\boxed{I_{\max}=\frac{mn\mathcal E}{2nr}
+=\frac{m\mathcal E}{2r}=\frac{n\mathcal E}{2R}}.
+\]
+\end{enumerate}
+
+\newpage
+\section{Unbalanced Wheatstone bridge}
+When the balance condition is not satisfied, current flows through the middle resistor. In this diagram, the resistors are labelled afresh, with \(R_4\) as the middle resistor. We can solve the network using Kirchhoff's laws.
+\par\smallskip{\centering
+\begin{circuitikz}
+\draw (0,0) node[left]{$A$} to[R,l=$R_1$,i>^=$I_1$] (3,2.4) node[above]{$X$}
+to[R,l=$R_2$,i>^=$I_1-I_2$] (6,0) node[right]{$B$};
+\draw (0,0) to[R,l_=$R_5$,i>_=$I-I_1$] (3,-2.4) node[below]{$Y$}
+to[R,l_=$R_3$,i>_=$I-I_1+I_2$] (6,0);
+\draw (3,2.4) to[R,l=$R_4$,i>^=$I_2$] (3,-2.4);
+\draw (0,0)--(-.8,0)--(-.8,-3.5) to[battery1,l_=$V$,i<^=$I$] (6.8,-3.5)--(6.8,0)--(6,0);
+\end{circuitikz}
+\par}\smallskip
+The total current from the cell is \(I\). The current splits into \(I_1\) and \(I-I_1\) at \(A\). Let \(I_2\) flow through the central resistor from \(X\) to \(Y\).
+
+Applying KVL around the outer loop through \(A\), \(Y\), \(X\) and \(B\),
+\begin{align*}
+-R_5(I-I_1)+R_4I_2-R_2(I_1-I_2)+V&=0,\\
+-R_5 I+(R_5-R_2)I_1+(R_4+R_2)I_2&=-V. \tag{1}
+\end{align*}
+For the upper branch and cell,
+\begin{align*}
+-R_1I_1-R_2(I_1-I_2)+V&=0,\\
+-(R_1+R_2)I_1+R_2I_2&=-V. \tag{2}
+\end{align*}
+For the lower branch and cell,
+\begin{align*}
+-R_5(I-I_1)-R_3(I-I_1+I_2)+V&=0,\\
+-(R_5+R_3)I+(R_5+R_3)I_1-R_3I_2&=-V. \tag{3}
+\end{align*}
+These independent equations can be solved simultaneously for \(I\), \(I_1\) and \(I_2\). The equivalent resistance seen by the cell is \(V/I\).
+\note{The equation from the left triangular loop, \(-R_1I_1-R_4I_2+R_5(I-I_1)=0\), is also valid, but is dependent on equations (1) and (2). The lower branch provides the required independent equation.}
+
+\newpage
+\section{Electrical work and power}
+The potential difference \(V\) is the work per unit charge. Therefore,
+\[
+V=\frac{W}{q}\quad\Longrightarrow\quad \boxed{W=Vq}.
+\]
+Power is the rate at which work is done:
+\[
+P=\frac Wt=\frac{qV}{t}=VI.
+\]
+For an ohmic resistor, \(V=IR\), so
+\keyeq{P=VI=I^2R=\frac{V^2}{R}}
+For bulbs with different resistances in parallel, the voltage is common: the smaller resistance dissipates more power. In series, current is common: the larger resistance dissipates more power. For bulbs rated at the same voltage, the higher-wattage bulb has a smaller nominal resistance and is generally brighter in parallel; the lower-wattage bulb may be brighter in series under the constant-resistance approximation.
+
+\section{Meter bridge and potentiometer}
+\subsection{Meter bridge}
+For a uniform \(100\unit{cm}\) wire, with unknown resistance \(R\), known resistance \(S\), and balance length \(l\) measured from the \(R\) end, the Wheatstone bridge condition gives
+\keyeq{R=\frac{Sl}{100-l}}
+
+\subsection{Potentiometer}
+For a uniform potentiometer wire of length \(L\) with potential difference \(V\) across it, the potential gradient is \(V/L\). At balance length \(x\),
+\keyeq{\mathcal E=\frac VL x}
+\endgroup
+
+\end{document}
