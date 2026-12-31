@@ -1,0 +1,1334 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage[version=4]{mhchem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\jot}{5pt}
+\newcommand{\V}{\,\mathrm{V}}
+\newcommand{\M}{\,\mathrm{M}}
+\newcommand{\Celsius}{^{\circ}\mathrm{C}}
+\newcommand{\Ecell}{E_{\mathrm{cell}}}
+\newcommand{\Estd}{E^\circ_{\mathrm{cell}}}
+\newcommand{\sol}{\textbf{Solution.}\ }
+\newcommand{\example}[1]{\subsection*{#1}}
+\newcommand{\cellsep}{\mathrel{\|}}
+\newcommand{\phase}{\mathrel{|}}
+\title{\textbf{Electrochemistry}\\[4pt]\large Lecture Notes}
+\author{Yaishik Saha}
+\date{}
+\begin{document}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+\newpage
+
+% Electrochemistry 01, page 1
+\section{Electrochemical Cells: Galvanic or Voltaic Cells}
+A galvanic cell (also called a voltaic cell) is an electrochemical cell which converts chemical energy into electrical energy by means of a spontaneous redox reaction.
+\[
+\text{Chemical energy}\longrightarrow\text{Electrical energy},
+\qquad \Delta G<0.
+\]
+Instead of allowing the oxidation and reduction reactions to happen directly in the same place, we carry out the redox reaction indirectly, in two separate half-cells. The electrons released in one half-cell travel through an external conductor to the other half-cell, allowing us to obtain electrical energy.
+
+\subsection{The Daniell Cell}
+The zinc--copper (Zn--Cu) galvanic cell is known as the Daniell cell. Its standard electromotive force (EMF) is approximately $1.10\V$ at $25\Celsius$.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.95, every node/.style={font=\small}]
+% half cells
+\fill[blue!10] (0,0) rectangle (3.3,2);
+\fill[blue!23] (5.3,0) rectangle (8.6,2);
+\draw[thick] (0,2.75)--(0,0)--(3.3,0)--(3.3,2.75);
+\draw[thick] (5.3,2.75)--(5.3,0)--(8.6,0)--(8.6,2.75);
+\filldraw[fill=gray!45] (.65,.65) rectangle (1.05,3.0);
+\filldraw[fill=orange!60] (7.55,.65) rectangle (7.95,3.0);
+\draw[thick] (.85,3)--(.85,4.05)--(4,4.05);
+\draw[thick] (4.6,4.05)--(7.75,4.05)--(7.75,3);
+\draw[thick,fill=white] (4.3,4.05) circle (.3);
+\node at (4.3,4.05) {$V$};
+\draw[->,thick] (1.35,4.05)--(3.15,4.05) node[midway,above] {$e^-$};
+\draw[->,thick] (5.15,4.05)--(7.0,4.05) node[midway,above] {$e^-$};
+\draw[line width=8pt,gray!65] (2.65,1.55)--(2.65,2.6) to[out=90,in=180] (4.3,3.1) to[out=0,in=90] (5.95,2.6)--(5.95,1.55);
+\draw[line width=5pt,white] (2.65,1.55)--(2.65,2.6) to[out=90,in=180] (4.3,3.1) to[out=0,in=90] (5.95,2.6)--(5.95,1.55);
+\node[above] at (4.3,3.1) {Salt bridge};
+\draw[->] (2.65,1.65)--(2.65,.85) node[right] {\ce{Cl-}};
+\draw[->] (5.95,1.65)--(5.95,.85) node[left] {\ce{K+}};
+\draw[->] (1.1,1.25)--(2.25,1.25) node[midway,above] {\ce{Zn^2+}};
+\draw[->] (6.30,1.3)--(7.52,1.3) node[midway,above] {\ce{Cu^2+}};
+\node[above] at (.85,3) {Zn rod};
+\node[above] at (7.75,3) {Cu rod};
+\node at (1.65,.35) {\ce{ZnSO4(aq)}};
+\node at (6.95,.35) {\ce{CuSO4(aq)}};
+\node[below,align=center] at (1.65,-.05) {Anode ($-$)\\Oxidation; left half-cell};
+\node[below,align=center] at (6.95,-.05) {Cathode ($+$)\\Reduction; right half-cell};
+\end{tikzpicture}
+
+\small Schematic of a Daniell cell with the external electron flow and the salt bridge.
+\end{center}
+
+\textbf{Anode (oxidation half-cell):} A zinc rod is immersed in aqueous zinc sulfate. Zinc atoms lose electrons and enter the solution as zinc ions.
+\[
+\ce{Zn(s) -> Zn^2+(aq) + 2e-}.
+\]
+The rod is the negative electrode of the galvanic cell. In the usual cell notation, the oxidation half-cell is written on the left.
+
+\textbf{Cathode (reduction half-cell):} A copper rod is immersed in aqueous copper sulfate. Copper ions in the solution accept electrons from the rod and are deposited as metallic copper.
+\[
+\ce{Cu^2+(aq) + 2e- -> Cu(s)}.
+\]
+The copper rod is the positive electrode of the galvanic cell. The reduction half-cell is written on the right.
+
+% Electrochemistry 01, page 2
+\textbf{Mnemonic (LOAN):}
+\begin{itemize}
+\item L --- Loss of electrons.
+\item O --- Oxidation.
+\item A --- Anode.
+\item N --- Negative electrode (in a galvanic cell).
+\end{itemize}
+\[
+\boxed{\text{Externally, electrons flow from the anode to the cathode.}}
+\]
+
+\subsection{The Problem of Charge Accumulation in the Half-Cells}
+Initially, the zinc sulfate solution contains equal amounts of \ce{Zn^2+} and \ce{SO4^2-}. As oxidation continues, more \ce{Zn^2+} ions enter the solution. If there is no path for ions between the half-cells, positive charge accumulates in the anode solution. This excess positive charge attracts electrons and hinders further electron transfer away from the anode.
+
+Similarly, the copper sulfate solution initially contains equal amounts of \ce{Cu^2+} and \ce{SO4^2-}. As reduction takes place, \ce{Cu^2+} ions are removed from the solution and deposited as copper metal, leaving excess negative charge in the cathode solution. This negatively charged solution opposes further transfer of electrons to the cathode.
+
+Therefore, without a means of maintaining electrical neutrality, the redox reaction and the flow of electrons cannot be sustained.
+
+% Electrochemistry 01, pages 3--5
+\subsection{Salt Bridge}
+A salt bridge is an inverted U-shaped glass tube containing an inert electrolyte, such as \ce{KCl}, \ce{K2SO4}, \ce{KNO3} or \ce{NH4Cl}, in a semi-liquid gel prepared using agar-agar or gelatin.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\draw[line width=14pt,gray!55] (0,0)--(0,1.05)--(3.8,1.05)--(3.8,0);
+\draw[line width=11pt,blue!10] (0,0)--(0,1.05)--(3.8,1.05)--(3.8,0);
+\draw[->,thick] (1.5,1.05)--(.25,1.05)--(0,.25)--(0,-.35);
+\draw[->,thick] (2.3,1.05)--(3.55,1.05)--(3.8,.25)--(3.8,-.35);
+\node[above] at (1.1,1.25) {\ce{Cl-}};
+\node[above] at (2.7,1.25) {\ce{K+}};
+\node[below,align=center] at (0,-.35) {Anode solution\\(anions enter)};
+\node[below,align=center] at (3.8,-.35) {Cathode solution\\(cations enter)};
+\end{tikzpicture}
+\end{center}
+
+For a KCl salt bridge, chloride ions move towards the anode solution, where positive charge would otherwise accumulate, and potassium ions move towards the cathode solution, where negative charge would otherwise accumulate. In this way the problem is solved.
+
+\subsubsection*{Functions of a salt bridge}
+\begin{enumerate}
+\item It maintains the electrical neutrality of both half-cells.
+\item It completes the internal circuit by permitting the movement of ions. This makes continuous electron flow possible through the external metallic circuit (electrons do not flow through the salt bridge).
+\item It minimizes the liquid--liquid junction potential.
+\end{enumerate}
+
+\textbf{Explanation of the third function.} When two different electrolyte solutions meet directly, ions may diffuse across their junction at different rates. A separation of charge can develop at the liquid--liquid interface and produce a junction potential, which contributes to the measured potential of the cell. The salt bridge, particularly one containing ions of similar mobilities, minimizes this unwanted potential difference.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\fill[blue!10] (0,0) rectangle (2,2);
+\fill[orange!10] (2,0) rectangle (4,2);
+\draw[thick] (0,2.4)--(0,0)--(4,0)--(4,2.4);
+\draw[dashed,thick] (2,0)--(2,2.4);
+\filldraw[gray!45] (.45,1.1) rectangle (.75,2.6);
+\filldraw[gray!45] (3.25,1.1) rectangle (3.55,2.6);
+\draw (.6,2.6)--(.6,3)--(3.4,3)--(3.4,2.6);
+\foreach \y in {.4,.8,1.2,1.6} {
+\node at (1.72,\y) {$+$};
+\node at (2.28,\y) {$-$};
+}
+\node[below] at (2,0) {Liquid--liquid junction};
+\draw[->] (1.25,-.65)--(2.75,-.65) node[midway,below] {$\Delta V_{\rm junction}$};
+\end{tikzpicture}
+\end{center}
+A liquid–liquid junction potential $\Delta V_{\text{junction}}$ develops at the interface; its magnitude depends on the electrolyte pair.
+
+\subsubsection*{Conditions for the electrolyte used in a salt bridge}
+\begin{enumerate}
+\item The electrolyte should be inert: its ions should not react with the ions in the half-cells or with the electrode rods in a way that interferes with the cell reaction.
+
+\textbf{Question.} Is \ce{KCl} acceptable for the zinc half-cell if zinc ions can combine with chloride ions?
+\[
+\ce{Zn^2+(aq) + 2Cl-(aq) <=> ZnCl2(aq)}.
+\]
+Zinc chloride is very soluble in water. Hence, in the simple treatment of this cell, it remains in solution rather than forming a precipitate and the use of KCl is allowed. The electrolyte must still be chosen so that significant complexation or other side reactions do not disturb the measurement.
+
+However, KCl cannot be used in a silver-ion/silver electrode if the chloride would precipitate silver ions:
+\[
+\ce{Ag+(aq) + Cl-(aq) -> AgCl(s) v}.
+\]
+This precipitation changes the silver-ion concentration.
+
+\item The electrolyte should possess good ionic mobility, with the mobilities of its cation and anion approximately equal. This helps both half-cells maintain neutrality simultaneously and reduces the liquid-junction potential.
+\end{enumerate}
+
+\section{Cell Representation and Cell Reactions}
+\subsection{Notation of a Galvanic Cell}
+A metal/metal-ion anode half-cell and cathode half-cell are represented by
+\[
+\underbrace{\mathrm{M(s)}\phase\mathrm{M}^{n+}\mathrm{(aq)}}_{\text{oxidation / anode}}
+\quad \cellsep\quad
+\underbrace{\mathrm{X}^{m+}\mathrm{(aq)}\phase\mathrm{X(s)}}_{\text{reduction / cathode}}.
+\]
+A single vertical line represents a boundary between phases; a double vertical line represents the salt bridge (or liquid junction separating the half-cells). The concentrations can be included in the notation.
+
+\textbf{Examples:}
+\[
+\ce{Zn(s)}\phase\ce{Zn^2+(aq)}\cellsep\ce{Cu^2+(aq)}\phase\ce{Cu(s)}
+\]
+\[
+\ce{Zn(s)}\phase\ce{Zn^2+}(1\M)\cellsep\ce{Cu^2+}(1\M)\phase\ce{Cu(s)}
+\]
+\[
+\ce{Cr(s)}\phase\ce{Cr^3+(aq)}\cellsep\ce{Pb^2+(aq)}\phase\ce{Pb(s)}.
+\]
+
+% Electrochemistry 01, page 6
+\subsection{Writing the Overall Cell Reaction}
+When the oxidation and reduction half-reactions are added, electrons must cancel. The final overall cell reaction must not contain free electrons.
+
+\example{Example 1: Daniell cell}
+\begin{align*}
+\text{Anode:}\quad &\ce{Zn(s) -> Zn^2+(aq) + 2e-}\\
+\text{Cathode:}\quad &\ce{Cu^2+(aq) + 2e- -> Cu(s)}\\
+\text{Overall:}\quad &\boxed{\ce{Zn(s) + Cu^2+(aq) -> Zn^2+(aq) + Cu(s)}}.
+\end{align*}
+
+\example{Example 2: Nickel--silver cell}
+\[
+\ce{Ni(s)}\phase\ce{Ni^2+(aq)}\cellsep\ce{Ag+(aq)}\phase\ce{Ag(s)}.
+\]
+\begin{align*}
+\text{Oxidation:}\quad &\ce{Ni(s) -> Ni^2+(aq) + 2e-}\\
+\text{Reduction:}\quad &\ce{2Ag+(aq) + 2e- -> 2Ag(s)}\\
+\text{Overall:}\quad &\boxed{\ce{Ni(s) + 2Ag+(aq) -> Ni^2+(aq) + 2Ag(s)}}.
+\end{align*}
+
+\example{Example 3: Chromium--lead cell}
+\[
+\ce{Cr(s)}\phase\ce{Cr^3+}(1\M)\cellsep\ce{Pb^2+}(1\M)\phase\ce{Pb(s)}.
+\]
+The oxidation half-reaction releases three electrons, while the reduction half-reaction consumes two electrons. Therefore, multiply the oxidation reaction by two and the reduction reaction by three to balance six electrons.
+\begin{align*}
+2\times\bigl(&\ce{Cr(s) -> Cr^3+(aq) + 3e-}\bigr),\\
+3\times\bigl(&\ce{Pb^2+(aq) + 2e- -> Pb(s)}\bigr).
+\end{align*}
+Adding the two balanced half-reactions:
+\[
+\boxed{\ce{2Cr(s) + 3Pb^2+(aq) -> 2Cr^3+(aq) + 3Pb(s)}}.
+\]
+
+% Electrochemistry 01, pages 7--8
+\section{Electrode Potential}
+Consider a metal rod immersed in a solution containing its own metal ions, $\mathrm{M}^{n+}$. There can be a tendency for the metal atoms to enter the solution as ions or for the dissolved ions to be deposited on the metal rod. As charges separate at the metal--solution interface, a potential difference develops.
+
+\subsection{Oxidation Potential}
+If the metal has a tendency to undergo oxidation, its atoms release electrons and pass into the solution as positive ions:
+\[
+\mathrm{M(s)}\longrightarrow\mathrm{M}^{n+}\mathrm{(aq)}+ne^-.
+\]
+The electrons remain in the metal rod while the positive ions enter the solution, creating charge separation and hence a potential difference between the rod and the solution.
+
+\subsection{Reduction Potential}
+If the metal ions have a tendency to undergo reduction, the ions from the solution accept electrons from the metal rod and are deposited as metal:
+\[
+\underbrace{\mathrm{M}^{n+}\mathrm{(aq)}}_{\text{from solution}}
++\underbrace{ne^-}_{\text{from rod}}
+\longrightarrow\mathrm{M(s)}.
+\]
+In this simplified picture, removing electrons from the rod leaves it relatively positive with respect to the adjacent solution.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}]
+\foreach \x/\label/\sgn/\other in {0/Oxidation tendency/-/+,5/Reduction tendency/+/-}{
+\begin{scope}[xshift=\x cm]
+\fill[blue!12] (0,0) rectangle (3,1.8);
+\draw[thick] (0,2.5)--(0,0)--(3,0)--(3,2.5);
+\filldraw[gray!30] (1.2,.5) rectangle (1.8,2.6);
+\foreach \y in {.8,1.15,1.5} {
+\node at (1.5,\y) {$\sgn$};
+\node at (.95,\y) {$\other$};
+\node at (2.05,\y) {$\other$};
+}
+\node[above] at (1.5,2.6) {Metal rod};
+\node at (1.5,.22) {Metal-ion solution};
+\node[below] at (1.5,-.1) {\label};
+\end{scope}}
+\draw[->] (1.8,1.7)--(2.65,1.7) node[above] {$\mathrm{M}^{n+}$};
+\draw[->] (5.35,1.7)--(6.2,1.7) node[above left] {$\mathrm{M}^{n+}$};
+\end{tikzpicture}
+\end{center}
+
+The potential difference associated with the metal electrode in contact with its ions in an electrolyte, when the interfacial redox process is at equilibrium, is called the \textbf{electrode potential}. Electrode potentials in practice are expressed relative to a reference electrode.
+
+\textbf{Inert electrodes:} An inert electrode merely conducts electrons and provides the surface on which a redox reaction can occur. The material of the electrode is not itself consumed or formed in the reaction. It can be used when there is no suitable solid metal belonging to the redox couple.
+
+% Electrochemistry 01, pages 9--11
+\subsection{Factors Affecting Electrode Potential}
+\begin{enumerate}
+\item \textbf{Nature of the metal and its ion.} Different metals and even different oxidation states of the same metal have different electrode potentials. For example:
+\[
+\ce{Zn -> Zn^2+ + 2e-},\qquad
+\ce{Fe -> Fe^2+ + 2e-},\qquad
+\ce{Fe -> Fe^3+ + 3e-}.
+\]
+\item \textbf{Concentration of ions.} The electrode potential varies with ionic concentration, as described by the Nernst equation. For gases, the corresponding variable is the partial pressure of the gas.
+\item \textbf{Temperature.} Electrode potential also depends on temperature.
+\end{enumerate}
+
+\subsection{Standard Electrode Potential (SEP)}
+Usually:
+\begin{enumerate}
+\item The concentration of the relevant dissolved ion is $1\M$ (strictly, activity is unity).
+\item The gas pressure is $1\,\mathrm{bar}$ (often approximated by $1\,\mathrm{atm}$ in textbook examples).
+\item The temperature is $298\,\mathrm{K}$, approximately $25\Celsius$.
+\end{enumerate}
+The electrode potential under standard-state conditions at the specified temperature is the \textbf{standard electrode potential}.
+\[
+\text{EP}=E,\qquad \boxed{\text{SEP}=E^\circ}.
+\]
+
+For an oxidation half-reaction
+\[
+\mathrm{M}\longrightarrow\mathrm{M}^{n+}+ne^-,
+\]
+$E_{\mathrm{M}/\mathrm{M}^{n+}}$ denotes the oxidation potential (OP), while $E^\circ_{\mathrm{M}/\mathrm{M}^{n+}}$ denotes the standard oxidation potential (SOP).
+
+For a reduction half-reaction
+\[
+\mathrm{X}^{n+}+ne^-\longrightarrow\mathrm{X},
+\]
+$E_{\mathrm{X}^{n+}/\mathrm{X}}$ denotes the reduction potential (RP), while $E^\circ_{\mathrm{X}^{n+}/\mathrm{X}}$ denotes the standard reduction potential (SRP).
+
+For example, for zinc:
+\[
+E^\circ_{\ce{Zn}/\ce{Zn^2+}}=+0.76\V,
+\qquad E^\circ_{\ce{Zn^2+}/\ce{Zn}}=-0.76\V.
+\]
+We can use either oxidation or reduction potentials, but by convention tabulated electrode potentials are reduction potentials. Thus, unless otherwise specified,
+\[
+\boxed{\text{SEP}=\text{SRP}},\qquad
+\boxed{\text{SRP}=-\text{SOP}}.
+\]
+The standard electrode potential of zinc therefore means $E^\circ_{\ce{Zn^2+}/\ce{Zn}}=-0.76\V$.
+
+% Electrochemistry 01, pages 11--12
+\section{Electromotive Force (EMF) of a Cell}
+When two different half-cells are connected through an external wire and a salt bridge, a potential difference exists between the two electrodes. The equilibrium (open-circuit) potential difference of the cell is its electromotive force, or EMF.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}]
+\fill[blue!10] (0,0) rectangle (3,1.6);
+\fill[orange!12] (5,0) rectangle (8,1.6);
+\draw[thick] (0,2.4)--(0,0)--(3,0)--(3,2.4);
+\draw[thick] (5,2.4)--(5,0)--(8,0)--(8,2.4);
+\filldraw[gray!40] (.9,.5) rectangle (1.3,2.6);
+\filldraw[gray!40] (6.7,.5) rectangle (7.1,2.6);
+\draw[thick] (1.1,2.6)--(1.1,3.5)--(3.7,3.5);
+\draw[thick] (4.3,3.5)--(6.9,3.5)--(6.9,2.6);
+\draw[thick] (4,3.5) circle (.3) node {$V$};
+\draw[thick,gray] (2.45,1.1)--(2.45,2.25)--(5.55,2.25)--(5.55,1.1);
+\draw[->] (1.33,1.1)--(2.1,1.1) node[right] {$\mathrm{M}^{n+}$};
+\draw[->] (6.1,1.1)--(6.7,1.1);
+\node[left] at (6.1,1.1) {$\mathrm{X}^{m+}$};
+\node[above] at (1.1,2.6) {Anode};
+\node[above] at (6.9,2.6) {Cathode};
+\node[below] at (1.5,0) {Oxidation};
+\node[below] at (6.5,0) {Reduction};
+\node[above] at (4,2.25) {Salt bridge};
+\end{tikzpicture}
+\end{center}
+
+The EMF is the sum of the oxidation potential of the anode and the reduction potential of the cathode:
+\begin{align*}
+\Ecell&=E_{\mathrm{OP(anode)}}+E_{\mathrm{RP(cathode)}}\\
+&=-E_{\mathrm{RP(anode)}}+E_{\mathrm{RP(cathode)}}.
+\end{align*}
+Hence, using reduction potentials for both electrodes,
+\[
+\boxed{\Ecell=E_{\mathrm{cathode}}-E_{\mathrm{anode}}}.
+\]
+Since the cathode is written on the right and the anode on the left,
+\[
+\boxed{\Ecell=E_{\mathrm{right}}-E_{\mathrm{left}}}.
+\]
+
+For instance, if the oxidation potential of the anode is $-0.20\V$ and the reduction potential of the cathode is $+1.80\V$, then
+\[
+\Ecell=-0.20+1.80=+1.60\V.
+\]
+If instead $-0.20\V$ were the \emph{reduction} potential of the anode, the EMF would be $+2.00\V$.
+
+The EMF depends on concentration, temperature and, where relevant, gas pressure. Under standard conditions (for the examples, $25\Celsius$, $1\M$ and approximately $1\,\mathrm{atm}$), it is denoted by $\Estd$, the standard EMF of the cell:
+\[
+\boxed{\Estd=E^\circ_{\mathrm{cathode}}-E^\circ_{\mathrm{anode}}}.
+\]
+When multiplying a half-reaction to balance the electrons, do not multiply its electrode potential; potential is an intensive quantity.
+
+% Electrochemistry 01, pages 13--14
+\subsection{Problems: Finding Standard Cell Potential}
+
+\example{Problem 1: Nickel--silver cell}
+Find the standard cell potential of
+\[
+\ce{Ni(s)}\phase\ce{Ni^2+}(1\M)\cellsep\ce{Ag+}(1\M)\phase\ce{Ag(s)}.
+\]
+Given:
+\[
+E^\circ_{\ce{Ni^2+}/\ce{Ni}}=-0.25\V,\qquad
+E^\circ_{\ce{Ag+}/\ce{Ag}}=+0.80\V.
+\]
+\sol Nickel is the anode and silver is the cathode.
+\begin{align*}
+\Estd&=E^\circ_{\mathrm{cathode}}-E^\circ_{\mathrm{anode}}\\
+&=0.80-(-0.25)\\
+&=(0.80+0.25)\V\\
+&=\boxed{+1.05\V}.
+\end{align*}
+
+\example{Problem 2: Zinc--copper cell}
+\[
+\ce{Zn(s)}\phase\ce{Zn^2+}(1\M)\cellsep\ce{Cu^2+}(1\M)\phase\ce{Cu(s)}.
+\]
+Given:
+\[
+E^\circ_{\ce{Zn^2+}/\ce{Zn}}=-0.76\V,\qquad E^\circ_{\ce{Cu^2+}/\ce{Cu}}=+0.34\V.
+\]
+\sol
+\begin{align*}
+\Estd&=E^\circ_{\mathrm{cathode}}-E^\circ_{\mathrm{anode}}\\
+&=0.34-(-0.76)\\
+&=(0.34+0.76)\V\\
+&=\boxed{+1.10\V}.
+\end{align*}
+
+\example{Problem 3: Zinc--lead cell}
+\[
+\ce{Zn(s)}\phase\ce{Zn^2+}(1\M)\cellsep\ce{Pb^2+}(1\M)\phase\ce{Pb(s)}.
+\]
+Given standard \emph{oxidation} potentials:
+\[
+E^\circ_{\ce{Zn}/\ce{Zn^2+}}=+0.76\V,\qquad
+E^\circ_{\ce{Pb}/\ce{Pb^2+}}=+0.13\V.
+\]
+\sol Convert them to reduction potentials:
+\[
+E^\circ_{\ce{Zn^2+}/\ce{Zn}}=-0.76\V,\qquad
+E^\circ_{\ce{Pb^2+}/\ce{Pb}}=-0.13\V.
+\]
+\begin{align*}
+\Estd&=E^\circ_{\mathrm{cathode}}-E^\circ_{\mathrm{anode}}\\
+&=-0.13-(-0.76)\\
+&=(-0.13+0.76)\V\\
+&=\boxed{+0.63\V}.
+\end{align*}
+A positive cell potential indicates that the cell reaction, in the direction written, is spontaneous under the stated conditions.
+
+% Electrochemistry 01, pages 14--15
+\section{Feasibility of a Cell Reaction and Gibbs Free Energy}
+\subsection{Spontaneity}
+At constant temperature and pressure, the negative of the change in Gibbs free energy corresponds to the maximum useful (non-expansion) work that can be done by the system in a reversible process:
+\[
+\Delta G=-W_{\mathrm{useful,max}}.
+\]
+When the system can do useful work on its own, the forward reaction is thermodynamically spontaneous:
+\[
+\boxed{\Delta G<0\quad\text{for a spontaneous forward reaction}}.
+\]
+In a reversible electrochemical cell, the useful work obtained is electrical work:
+\[
+\Delta G=-W_{\mathrm{electrical,max}}.
+\]
+
+\subsection{Relationship between Gibbs Free Energy and EMF}
+When a charge of magnitude $q$ is transferred through a potential difference $\Delta V$, the electrical work available is
+\[
+W=q\Delta V.
+\]
+In the galvanic cell, electrons move from the negative electrode to the positive electrode, and the potential difference is
+\[
+\Delta V=\Ecell.
+\]
+Let $n$ be the number of moles of electrons transferred per mole of the balanced cell reaction. The magnitude of charge on one mole of electrons is one faraday:
+\[
+F=96485\,\mathrm{C\,mol^{-1}}\simeq 96500\,\mathrm{C\,mol^{-1}}.
+\]
+Therefore, for one mole of reaction,
+\[
+q=nF=n\times 96485\,\mathrm{C}.
+\]
+Substituting $q=nF$ and $\Delta V=\Ecell$ into the expression for electrical work,
+\begin{align*}
+W_{\mathrm{electrical,max}}&=q\Delta V\\
+&=nF\Ecell.
+\end{align*}
+As $\Delta G=-W_{\mathrm{electrical,max}}$ (expressed per mole of reaction),
+\[
+\boxed{\Delta G=-nF\Ecell},\qquad
+\boxed{W_{\mathrm{electrical,max}}=nF\Ecell}.
+\]
+Under standard conditions,
+\[
+\boxed{\Delta G^\circ=-nF\Estd}.
+\]
+Since $n$ and $F$ are positive, a positive cell potential corresponds to a negative Gibbs free-energy change. A negative cell potential corresponds to a positive Gibbs free-energy change.
+
+% Electrochemistry 01, pages 16--17
+\subsection{Problems: Gibbs Free Energy and Feasibility}
+\example{Problem 1: Daniell cell}
+Find the standard free-energy change and predict the feasibility of the cell
+\[
+\ce{Zn(s)}\phase\ce{Zn^2+}(1\M)\cellsep\ce{Cu^2+}(1\M)\phase\ce{Cu(s)}.
+\]
+\sol From the preceding calculation, $\Estd=1.10\V$.
+\begin{align*}
+\Delta G^\circ&=-nF\Estd\\
+&=-nF\left(E^\circ_{\mathrm{cathode}}-E^\circ_{\mathrm{anode}}\right)\\
+&=-n\times96500\times1.10.
+\end{align*}
+To find $n$, write the half-reactions:
+\begin{align*}
+\ce{Zn(s)}&\ce{-> Zn^2+(aq) + 2e-}\\
+\ce{Cu^2+(aq) + 2e-}&\ce{-> Cu(s)}\\
+\text{Overall:}\quad &\ce{Zn(s) + Cu^2+(aq) -> Zn^2+(aq) + Cu(s)}.
+\end{align*}
+The number of electrons transferred per formula reaction is $n=2$. The electrons cancel from the overall equation, but two are transferred from zinc to copper ions.
+\begin{align*}
+\Delta G^\circ&=-2\times1.10\times96500\\
+&=\boxed{-212300\,\mathrm{J\,mol^{-1}}}\\
+&=-212.3\,\mathrm{kJ\,mol^{-1}}.
+\end{align*}
+Since $\Delta G^\circ<0$, the reaction is feasible (spontaneous) in the forward direction under standard conditions.
+
+\example{Problem 2: Nickel reacting with hydrogen ions}
+Given the reaction
+\[
+\ce{Ni(s) + 2H+(aq) -> Ni^2+(aq) + H2(g)},
+\]
+and the standard reduction potentials
+\[
+E^\circ_{\ce{Ni^2+}/\ce{Ni}}=-0.25\V,\qquad
+E^\circ_{\ce{H+}/\frac12\ce{H2}}=0\V
+\quad\text{(reference electrode)},
+\]
+determine the standard Gibbs free-energy change and spontaneity.
+
+\sol The half-reactions are
+\begin{align*}
+\text{Oxidation:}\quad &\ce{Ni(s) -> Ni^2+(aq) + 2e-}\\
+\text{Reduction:}\quad &\ce{2H+(aq) + 2e- -> H2(g)}\\
+\text{Overall:}\quad &\ce{Ni(s) + 2H+(aq) -> Ni^2+(aq) + H2(g)}.
+\end{align*}
+Therefore, $n=2$ and
+\[
+\Estd=0-(-0.25)=+0.25\V.
+\]
+\begin{align*}
+\Delta G^\circ&=-nF\Estd\\
+&=-2\times96500\times(0+0.25)\\
+&=\boxed{-48250\,\mathrm{J\,mol^{-1}}}.
+\end{align*}
+The Gibbs free-energy change is negative, so the reaction is spontaneous under standard conditions.
+
+% Electrochemistry 01, page 18
+\example{Problem 3: Can copper sulfate solution be stirred with a zinc rod?}
+Can we use a zinc rod as a stirrer for an aqueous solution of \ce{CuSO4}, without causing a chemical reaction?
+
+Given:
+\[
+E^\circ_{\ce{Zn^2+}/\ce{Zn}}=-0.76\V,\qquad
+E^\circ_{\ce{Cu^2+}/\ce{Cu}}=+0.34\V.
+\]
+\sol The possible reaction is
+\[
+\ce{Zn(s) + Cu^2+(aq) -> Zn^2+(aq) + Cu(s)}.
+\]
+Calculate its standard cell potential:
+\begin{align*}
+\Estd&=E^\circ_{\mathrm{cathode}}-E^\circ_{\mathrm{anode}}\\
+&=(0.34+0.76)\V\\
+&=+1.10\V.
+\end{align*}
+Since $\Estd>0$, the displacement reaction is spontaneous under standard conditions. Zinc will oxidize while copper ions will reduce and deposit as metallic copper. Therefore, a zinc rod is not a suitable inert stirrer for copper sulfate solution.
+
+% Electrochemistry 01, pages 18--19
+\section{The Nernst Equation}
+The Nernst equation allows us to calculate the EMF of a cell or an electrode potential at a given temperature, concentration and gas pressure, rather than only at standard-state conditions.
+\[
+\boxed{E=E^\circ-\frac{2.303RT}{nF}\log_{10}Q}.
+\]
+Here $Q$ is the reaction quotient, written schematically as $[P]/[R]$::
+\[
+E=E^\circ-\frac{2.303RT}{nF}\log_{10}
+\left(\frac{[P]}{[R]}\right).
+\]
+Here:
+\begin{itemize}
+\item $E$ is the electrode potential or cell EMF at the given conditions;
+\item $E^\circ$ is the corresponding standard electrode potential or standard cell EMF;
+\item $R=8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}$ is the gas constant;
+\item $T$ is the absolute temperature in kelvin;
+\item $n$ is the number of electrons transferred in the balanced reaction;
+\item $F\simeq96500\,\mathrm{C\,mol^{-1}}$ is the Faraday constant;
+\item $Q$ is the reaction quotient. In the shorthand $[P]/[R]$, the terms are products of activities (approximated by concentrations for dissolved species and relative partial pressures for gases), raised to their respective stoichiometric powers.
+\end{itemize}
+For a reaction $aA+bB\rightarrow cC+dD$,
+\[
+Q=\frac{a_C^c a_D^d}{a_A^a a_B^b}.
+\]
+Pure solids and pure liquids have unit activity, so they do not explicitly appear in $Q$. For gases, activities are approximated by partial pressures relative to the standard pressure $p^\circ$ (taken as 1 bar, or approximated as 1 atm).
+
+At $25\Celsius$, $T\simeq298\,\mathrm{K}$, and
+\[
+\frac{2.303RT}{F}
+=\frac{2.303\times8.314\times298}{96500}\V
+\simeq0.059\V.
+\]
+Thus, at $25\Celsius$,
+\[
+\boxed{E=E^\circ-\frac{0.059}{n}\log_{10}Q}
+\qquad\text{or}\qquad
+\boxed{\Ecell=\Estd-\frac{0.059}{n}\log_{10}Q}.
+\]
+Throughout the worked examples below, the rounded value $0.059\text{ V}$ is used.
+
+% Electrochemistry 01, pages 19--20
+\subsection{Problems: Electrode Potentials at Nonstandard Conditions}
+\example{Problem 1: Iron electrode}
+Find the reduction potential and oxidation potential of
+\[
+\ce{Fe^2+}(0.01\M)\phase\ce{Fe(s)}
+\]
+at $25\Celsius$, given $E^\circ_{\ce{Fe^2+}/\ce{Fe}}=-0.45\V$.
+
+\sol For the reduction reaction,
+\[
+\ce{Fe^2+(aq) + 2e- -> Fe(s)},\qquad n=2.
+\]
+As solid iron has unit activity,
+\[
+Q=\frac{[P]}{[R]}=\frac{1}{[\ce{Fe^2+}]}=\frac{1}{0.01}=100=10^2.
+\]
+Using the Nernst equation:
+\begin{align*}
+E_{\ce{Fe^2+}/\ce{Fe}}
+&=E^\circ_{\ce{Fe^2+}/\ce{Fe}}-\frac{0.059}{2}\log_{10}(100)\\
+&=-0.45-\frac{0.059}{2}\times2\\
+&=\boxed{-0.509\V}.
+\end{align*}
+The oxidation potential is the negative of the reduction potential:
+\[
+\boxed{E_{\ce{Fe}/\ce{Fe^2+}}=+0.509\V}.
+\]
+
+\example{Problem 2: Chromium electrode}
+Find the electrode potential for $\ce{Cr(s)}\phase\ce{Cr^3+}(0.1\M)$ at $25\Celsius$, given
+\[
+E^\circ_{\ce{Cr^3+}/\ce{Cr}}=-0.75\V.
+\]
+\sol Write the reduction half-reaction:
+\[
+\ce{Cr^3+(aq) + 3e- -> Cr(s)},\qquad n=3.
+\]
+The concentration of chromium ions is $0.1\M$, so
+\[
+Q=\frac{1}{0.1}=10.
+\]
+\begin{align*}
+E_{\mathrm{RP}}&=E^\circ-\frac{0.059}{3}\log_{10}10\\
+&=-0.75-\frac{0.059}{3}\\
+&=\boxed{-0.76967\V}\quad\text{(approximately)}.
+\end{align*}
+For the oxidation direction indicated by the cell notation,
+\[
+E_{\mathrm{OP}}=-E_{\mathrm{RP}}\simeq+0.76967\V.
+\]
+
+% Electrochemistry 01, pages 21--22
+\subsection{Problems: EMF of Cells at Nonstandard Conditions}
+\example{Problem 3: Chromium--iron cell}
+Find the EMF at $25\Celsius$ of
+\[
+\ce{Cr(s)}\phase\ce{Cr^3+}(0.1\M)\cellsep
+\ce{Fe^2+}(0.01\M)\phase\ce{Fe(s)}.
+\]
+Given:
+\[
+E^\circ_{\ce{Cr^3+}/\ce{Cr}}=-0.75\V,\qquad
+E^\circ_{\ce{Fe^2+}/\ce{Fe}}=-0.45\V.
+\]
+\sol First write the half-reactions:
+\begin{align*}
+\ce{Cr(s)}&\ce{-> Cr^3+(aq) + 3e-}\\
+\ce{Fe^2+(aq) + 2e-}&\ce{-> Fe(s)}.
+\end{align*}
+To balance the electrons, multiply the first by 2 and the second by 3. Therefore,
+\[
+\ce{2Cr(s) + 3Fe^2+(aq) -> 2Cr^3+(aq) + 3Fe(s)},\qquad n=6.
+\]
+The standard EMF is
+\begin{align*}
+\Estd&=E^\circ_{\mathrm{cathode}}-E^\circ_{\mathrm{anode}}\\
+&=(-0.45+0.75)\V\\
+&=0.30\V.
+\end{align*}
+The reaction quotient is
+\[
+Q=\frac{[\ce{Cr^3+}]^2}{[\ce{Fe^2+}]^3}
+=\frac{(0.1)^2}{(0.01)^3}
+=\frac{10^{-2}}{10^{-6}}=10^4.
+\]
+Apply the Nernst equation:
+\begin{align*}
+\Ecell&=\Estd-\frac{0.059}{n}\log_{10}Q\\
+&=0.30-\frac{0.059}{6}\log_{10}\left(\frac{(0.1)^2}{(0.01)^3}\right)\\
+&=0.30-\frac{0.059}{6}\times4\\
+&=\boxed{+0.261\V}\quad\text{(approximately)}.
+\end{align*}
+
+\example{Problem 4: Zinc--tin cell}
+Find the EMF at $25\Celsius$ of
+\[
+\ce{Zn(s)}\phase\ce{Zn^2+}(0.1\M)\cellsep
+\ce{Sn^2+}(0.001\M)\phase\ce{Sn(s)}.
+\]
+Given:
+\[
+E^\circ_{\ce{Zn^2+}/\ce{Zn}}=-0.76\V,\qquad
+E^\circ_{\ce{Sn^2+}/\ce{Sn}}=-0.14\V.
+\]
+\sol
+\begin{align*}
+\text{Anode:}\quad &\ce{Zn(s) -> Zn^2+(aq) + 2e-}\\
+\text{Cathode:}\quad &\ce{Sn^2+(aq) + 2e- -> Sn(s)}\\
+\text{Overall:}\quad &\ce{Zn(s) + Sn^2+(aq) -> Zn^2+(aq) + Sn(s)}.
+\end{align*}
+Thus, $n=2$ and
+\[
+Q=\frac{[\ce{Zn^2+}]}{[\ce{Sn^2+}]}
+=\frac{0.1}{0.001}=100.
+\]
+\begin{align*}
+\Ecell&=\left(E^\circ_{\mathrm{cathode}}-E^\circ_{\mathrm{anode}}\right)
+-\frac{0.059}{2}\log_{10}Q\\
+&=(-0.14+0.76)-\frac{0.059}{2}\log_{10}\left(\frac{0.1}{0.001}\right)\\
+&=(0.62-0.059)\V\\
+&=\boxed{+0.561\V}.
+\end{align*}
+
+% Electrochemistry 01, page 23
+\example{Problem 5: Finding an unknown concentration ratio}
+The EMF of the following cell is $0.092\V$ at $25\Celsius$:
+\[
+\ce{Pt(s)}\phase\ce{H2(g)}(1\,\mathrm{bar})\phase\ce{H+}(1\M)
+\cellsep \mathrm{M}^{4+}\mathrm{(aq)},\mathrm{M}^{2+}\mathrm{(aq)}
+\phase\ce{Pt(s)}.
+\]
+Given:
+\[
+E^\circ_{\mathrm{M}^{4+}/\mathrm{M}^{2+}}=0.151\V,\qquad
+E^\circ_{\ce{H+}/\frac12\ce{H2}}=0\V.
+\]
+If
+\[
+\frac{[\mathrm{M}^{2+}]}{[\mathrm{M}^{4+}]}=10^x,
+\]
+find $x$.
+
+\sol The oxidation and reduction half-reactions are
+\begin{align*}
+\ce{H2(g)}&\ce{-> 2H+(aq) + 2e-},\\
+\mathrm{M}^{4+}+2e^-&\longrightarrow\mathrm{M}^{2+}.
+\end{align*}
+Adding:
+\[
+\mathrm{M}^{4+}+\ce{H2(g)}\longrightarrow\mathrm{M}^{2+}+2\ce{H+(aq)},\qquad n=2.
+\]
+Since the hydrogen-ion activity and the relative hydrogen pressure are both unity,
+\begin{align*}
+Q&=\frac{[\mathrm{M}^{2+}][\ce{H+}]^2}
+{[\mathrm{M}^{4+}](p_{\ce{H2}}/p^\circ)}\\
+&=\frac{[\mathrm{M}^{2+}]\times1^2}{[\mathrm{M}^{4+}]\times1}\\
+&=10^x.
+\end{align*}
+Using the Nernst equation,
+\begin{align*}
+\Ecell&=\Estd-\frac{0.059}{2}\log_{10}(10^x)\\
+0.092&=(0.151-0)-\frac{0.059}{2}x\\
+\frac{0.059}{2}x&=0.151-0.092=0.059\\
+\therefore\quad \boxed{x=2}.
+\end{align*}
+
+% Electrochemistry 01, page 24; Electrochemistry 02, page 1 (continuation)
+\example{Problem 6: Zinc--lead nitrate galvanic cell}
+A galvanic cell consists of a metallic zinc plate immersed in $0.1\M$ zinc nitrate solution and a lead plate immersed in $0.02\M$ lead nitrate solution. Calculate the EMF of the cell at $25\Celsius$ and write the chemical equations for the electrode reactions.
+
+Given:
+\[
+E^\circ_{\ce{Zn^2+}/\ce{Zn}}=-0.76\V,\qquad
+E^\circ_{\ce{Pb^2+}/\ce{Pb}}=-0.13\V.
+\]
+\sol The electrolytes are \ce{Zn(NO3)2} and \ce{Pb(NO3)2}, which supply \ce{Zn^2+} and \ce{Pb^2+} ions. Zinc has the lower standard reduction potential and is the anode; lead is the cathode for the given cell.
+\begin{align*}
+\text{Anode:}\quad &\ce{Zn(s) -> Zn^2+(aq) + 2e-}\\
+\text{Cathode:}\quad &\ce{Pb^2+(aq) + 2e- -> Pb(s)}\\
+\text{Overall:}\quad &\ce{Zn(s) + Pb^2+(aq) -> Zn^2+(aq) + Pb(s)}.
+\end{align*}
+Therefore, $n=2$ and the reaction quotient is
+\[
+Q=\frac{[\ce{Zn^2+}]\times1}{[\ce{Pb^2+}]\times1}
+=\frac{0.1}{0.02}=\frac{10}{2}=5.
+\]
+The cell potential is
+\begin{align*}
+\Ecell&=\Estd-\frac{0.059}{2}\log_{10}5\\
+&=(-0.13+0.76)-\frac{0.059}{2}\log_{10}5\\
+&=+0.60938\V\quad\text{(approximately)}\\
+&\simeq\boxed{+0.61\V}.
+\end{align*}
+
+% Electrochemistry 02, pages 1--2
+\section{Concentration Cells}
+A concentration cell is a galvanic cell whose two half-cells contain the same electrode material and the same redox couple but different concentrations of ions. The potential difference arises from the difference in concentration.
+
+\example{Problem: Silver concentration cell}
+Find the EMF at $25\Celsius$ of
+\[
+\ce{Ag(s)}\phase\underbrace{\ce{Ag+}(0.2\M)}_{C_1}
+\cellsep\underbrace{\ce{Ag+}(2.0\M)}_{C_2}\phase\ce{Ag(s)}.
+\]
+\sol Since the two electrodes are the same, their standard reduction potentials are equal. Hence
+\[
+\Estd=E^\circ_{\mathrm{cathode}}-E^\circ_{\mathrm{anode}}=0.
+\]
+At the anode (the more dilute half-cell), silver metal is oxidized:
+\[
+\ce{Ag(s) -> Ag+(aq) + e-}
+\qquad (C_1=0.2\M).
+\]
+At the cathode (the more concentrated half-cell), silver ions are reduced:
+\[
+\ce{Ag+(aq) + e- -> Ag(s)}
+\qquad (C_2=2.0\M).
+\]
+The net change can be written as the effective transfer of silver ions from the concentrated half-cell to the dilute one:
+\[
+\underbrace{\ce{Ag+(aq)}}_{C_2}\longrightarrow
+\underbrace{\ce{Ag+(aq)}}_{C_1},
+\qquad n=1.
+\]
+Thus,
+\begin{align*}
+Q&=\frac{[\ce{Ag+}]_{\mathrm{anode}}}{[\ce{Ag+}]_{\mathrm{cathode}}}\\
+&=\frac{C_1}{C_2}\\
+&=\frac{0.2}{2.0}\\
+&=0.1=10^{-1}.
+\end{align*}
+Substitute into the Nernst equation:
+\begin{align*}
+\Ecell&=0-\frac{0.059}{1}\log_{10}(10^{-1})\\
+&=-0.059(-1)\\
+&=\boxed{+0.059\V}.
+\end{align*}
+
+For a metal/metal-ion concentration cell of this type, where the anode concentration is $C_1$ and the cathode concentration is $C_2$, in the concentration approximation,
+\[
+\boxed{Q=\frac{C_1}{C_2}=\frac{\text{anode concentration}}{\text{cathode concentration}}}.
+\]
+At $25\Celsius$,
+\[
+\boxed{\Ecell=-\frac{0.059}{n}\log_{10}\frac{C_1}{C_2}}
+=\frac{0.059}{n}\log_{10}\frac{C_2}{C_1}.
+\]
+
+% Electrochemistry 02, page 2
+\section{Derivation of the Nernst Equation}
+From thermodynamics, the Gibbs free-energy change at nonstandard conditions is related to its standard value by
+\[
+\Delta G=\Delta G^\circ+RT\ln Q.
+\]
+Since $\ln Q=2.303\log_{10}Q$,
+\[
+\boxed{\Delta G=\Delta G^\circ+2.303RT\log_{10}Q},
+\]
+where $Q$ is the reaction quotient.
+
+We also know from the relationship between Gibbs free energy and electrical work that
+\[
+\Delta G^\circ=-nF\Estd,\qquad
+\Delta G=-nF\Ecell.
+\]
+Substituting these two expressions into the thermodynamic relation,
+\[
+-nF\Ecell=-nF\Estd+2.303RT\log_{10}Q.
+\]
+Dividing both sides by $-nF$,
+\[
+\boxed{\Ecell=\Estd-\frac{2.303RT}{nF}\log_{10}Q}.
+\]
+Equivalently, using natural logarithms,
+\[
+\boxed{\Ecell=\Estd-\frac{RT}{nF}\ln Q}.
+\]
+This is the Nernst equation.
+
+% Electrochemistry 02, page 3
+\subsection{Application: Nonstandard Gibbs Free-Energy Change}
+\example{Problem: Zinc--copper cell with a specified concentration ratio}
+For the cell
+\[
+\ce{Zn(s)}\phase\ce{ZnSO4(aq)}
+\cellsep\ce{CuSO4(aq)}\phase\ce{Cu(s)},
+\]
+the concentration of \ce{Zn^2+} is ten times that of \ce{Cu^2+}. The standard EMF of the cell is $1.1\V$. Find $\Delta G$.
+
+\sol First write the reactions:
+\begin{align*}
+\text{Oxidation:}\quad &\ce{Zn(s) -> Zn^2+(aq) + 2e-}\\
+\text{Reduction:}\quad &\ce{Cu^2+(aq) + 2e- -> Cu(s)}\\
+\text{Overall:}\quad &\ce{Zn(s) + Cu^2+(aq) -> Zn^2+(aq) + Cu(s)}.
+\end{align*}
+The number of electrons transferred is $n=2$. Given the ratio of concentrations,
+\[
+Q=\frac{[\ce{Zn^2+}]}{[\ce{Cu^2+}]}=10.
+\]
+Now,
+\begin{align*}
+\Delta G&=-nF\Ecell\\
+&=-nF\left(\Estd-\frac{2.303RT}{nF}\log_{10}Q\right)\\
+&=-nF\Estd+2.303RT\log_{10}Q\\
+&=-2F(1.1)+2.303RT\log_{10}10\\
+&=-2.2F+2.303RT(1)\\
+&=\boxed{2.303RT-2.2F}.
+\end{align*}
+The voltage unit in the coefficient multiplying $F$ is understood: equivalently, the result is $RT\ln 10-(2.2\,\mathrm{V})F$, with units of $\mathrm{J\,mol^{-1}}$. As the temperature is not specified in the question, the answer is left in terms of $T$.
+
+% Electrochemistry 02, page 4
+\section{Equilibrium Constant from the Nernst Equation}
+The sign of the change in Gibbs free energy tells us the direction in which a reaction is spontaneous:
+\[
+\begin{array}{ll}
+\Delta G<0 & \text{Spontaneous in the forward direction},\\
+\Delta G>0 & \text{Nonspontaneous in the forward direction},\\
+\Delta G=0 & \text{Equilibrium}.
+\end{array}
+\]
+At equilibrium,
+\[
+\boxed{\Delta G=0}.
+\]
+Since $\Delta G=-nF\Ecell$,
+\[
+-nF\Ecell=0
+\quad\Longrightarrow\quad
+\boxed{\Ecell=0\quad\text{at equilibrium}}.
+\]
+
+From the Nernst equation,
+\[
+\Ecell=\Estd-\frac{2.303RT}{nF}\log_{10}\frac{[P]}{[R]}.
+\]
+At equilibrium, the reaction quotient equals the equilibrium constant, $Q=K$ (written $K_c$ when expressed in molar concentrations). Therefore,
+\begin{align*}
+0&=\Estd-\frac{2.303RT}{nF}\log_{10}K,\\
+\Estd&=\frac{2.303RT}{nF}\log_{10}K,\\
+\log_{10}K&=\boxed{\frac{nF\Estd}{2.303RT}}.
+\end{align*}
+Equivalently,
+\[
+K=10^{nF\Estd/(2.303RT)}.
+\]
+At $25\Celsius$ the expression becomes approximately
+\[
+\log_{10}K=\frac{n\Estd}{0.059}.
+\]
+
+% Electrochemistry 02, pages 5--6
+\section{Standard Hydrogen Electrode (SHE)}
+\subsection{Characteristics}
+\begin{enumerate}
+\item It is a gas--ion electrode involving the \ce{H2(g)}/\ce{H+(aq)} redox couple.
+\item It is the reference electrode used in the conventional electrode-potential scale established by IUPAC.
+\item It can act as either an anode half-cell or a cathode half-cell, depending on the other half-cell with which it is connected.
+\item Its standard reduction potential and standard oxidation potential are defined to be zero:
+\[
+E^\circ_{\ce{H+}/\frac12\ce{H2}}=
+E^\circ_{\frac12\ce{H2}/\ce{H+}}=0\V.
+\]
+\end{enumerate}
+
+\subsection{Construction}
+The following are the main parts and operating conditions:
+\begin{itemize}
+\item An inert platinum electrode, coated with platinum black (finely divided platinum), acts as the conducting electrode.
+\item The platinum electrode is enclosed partly in a glass jacket with an inlet for pure hydrogen gas.
+\item Pure hydrogen gas is passed over the platinum electrode at standard pressure, $1\,\mathrm{bar}$ (approximated as $1\,\mathrm{atm}$ here).
+\item The electrode is immersed in an acidic solution, such as HCl, in which hydrogen-ion activity is unity (represented by a $1\M$ HCl solution with $[\ce{H+}]=1\M$).
+\item The temperature used in the examples is $25\Celsius$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\fill[blue!12] (0,0) rectangle (4.2,1.8);
+\draw[thick] (0,2.7)--(0,0)--(4.2,0)--(4.2,2.7);
+\draw[thick] (1.15,3.8)--(1.15,.8) to[out=-90,in=180] (1.8,.5);
+\draw[thick] (2.75,3.8)--(2.75,3.1)--(3.6,3.1);
+\draw[thick] (3.6,2.75)--(2.75,2.75)--(2.75,.8) to[out=-90,in=0] (2.1,.5);
+\draw[thick] (1.15,3.8)--(1.95,3.8);
+\draw[thick] (2.05,3.8)--(2.75,3.8);
+\filldraw[fill=gray!50] (1.92,1.02) rectangle (2.08,4.15);
+\filldraw[fill=black!80] (1.55,.8) rectangle (2.45,1.02);
+\draw[->,thick] (5.2,2.92)--(3.0,2.92);
+\node[right,align=left] at (5.2,2.92) {Pure \ce{H2(g)}\\$1\,\mathrm{bar}$};
+\draw[->] (-.65,3.35)--(1.12,3.35);
+\node[left] at (-.65,3.35) {Glass jacket};
+\draw[->] (4.8,1.1)--(2.45,.92);
+\node[right] at (4.8,1.1) {Platinum black};
+\draw[->] (4.8,.3)--(3.6,.3);
+\node[right,align=left] at (4.8,.3) {Acid solution\\$a_{\ce{H+}}=1$};
+\node[above] at (2,4.15) {Pt electrode};
+\foreach \x/\y in {1.35/1.13,1.5/1.43,2.5/1.3,2.6/1.65,1.52/2.1}
+\draw[blue!65!black] (\x,\y) circle (.065);
+\node[below] at (2.1,0) {$25\Celsius$};
+\end{tikzpicture}
+\end{center}
+
+The platinum black adsorbs hydrogen gas on its surface and catalyzes the interconversion of hydrogen molecules and hydrogen ions. The equilibrium between hydrogen in contact with the platinum black and hydrogen ions in the solution is
+\[
+\ce{H2(g) <=> 2H+(aq) + 2e-}.
+\]
+Platinum itself is inert; it conducts electrons without being consumed.
+
+\subsection{SHE as the Anode Half-Cell}
+When the hydrogen electrode acts as the anode, oxidation occurs:
+\[
+\ce{H2(g) -> 2H+(aq) + 2e-}.
+\]
+The half-cell notation is
+\[
+\ce{Pt(s)}\phase\ce{H2(g)}(p)\phase\ce{H+(aq)}(C\M),
+\]
+where the standard conditions are $p=p^\circ$ and $a_{\ce{H+}}=1$ (represented by $C=1$ in the notes). Its standard oxidation potential is
+\[
+E^\circ_{\ce{H2}/\ce{H+}}=0\V.
+\]
+
+\subsection{SHE as the Cathode Half-Cell}
+When the hydrogen electrode acts as the cathode, reduction occurs:
+\[
+\ce{2H+(aq) + 2e- -> H2(g)}.
+\]
+The half-cell notation is
+\[
+\ce{H+(aq)}(C\M)\phase\ce{H2(g)}(p)\phase\ce{Pt(s)}.
+\]
+Its standard reduction potential is
+\[
+E^\circ_{\ce{H+}/\frac12\ce{H2}}=0\V.
+\]
+Here the actual electrode potential can differ from zero if the hydrogen-ion activity or hydrogen pressure is not standard.
+
+% Electrochemistry 02, page 7
+\subsection{Problems: Hydrogen Electrode at Nonstandard Conditions}
+\example{Problem 1: Sulfuric acid solution}
+Find the electrode potential at $25\Celsius$ of a hydrogen electrode in contact with a $0.05\M$ solution of \ce{H2SO4}, where the pressure of hydrogen gas is $1\,\mathrm{atm}$:
+\[
+\ce{H2SO4(aq)}(0.05\M)\phase\ce{H2(g)}(1\,\mathrm{atm})\phase\ce{Pt(s)}.
+\]
+\sol Assuming complete dissociation of both protons (an idealization at this concentration, since the second dissociation is incomplete) sulfuric acid contributes two hydrogen ions per molecule, so
+\[
+[\ce{H+}]=2\times0.05=0.10\M.
+\]
+The following result follows the specified idealized assumption.
+
+The reduction half-reaction is
+\[
+\ce{2H+(aq) + 2e- -> H2(g)},\qquad n=2.
+\]
+Using a relative hydrogen pressure of 1 and the concentration approximation,
+\begin{align*}
+Q&=\frac{p_{\ce{H2}}/p^\circ}{[\ce{H+}]^2}\\
+&=\frac{1}{(0.10)^2}\\
+&=\frac{1}{0.01}=100.
+\end{align*}
+The standard reduction potential of the hydrogen electrode is zero.
+\begin{align*}
+E&=0-\frac{0.059}{2}\log_{10}100\\
+&=0-\frac{0.059}{2}\times2\\
+&=\boxed{-0.059\V}.
+\end{align*}
+Thus, the approximate hydrogen-electrode reduction potential is $-0.059\V$.
+
+% Electrochemistry 02, page 8
+\example{Problem 2: Hydrogen electrode in a solution of pH 10}
+Find the electrode potential at $25\Celsius$ for a hydrogen electrode in contact with a solution of pH 10, with hydrogen gas at $1\,\mathrm{atm}$.
+
+\sol
+\begin{align*}
+\mathrm{pH}&=10,\\
+-\log_{10}a_{\ce{H+}}&=10,\\
+a_{\ce{H+}}&=10^{-10}.
+\end{align*}
+In the concentration approximation, $[\ce{H+}]\simeq10^{-10}\M$.
+
+The electrode is represented in the oxidation direction:
+\[
+\ce{Pt(s)}\phase\ce{H2(g)}(1\,\mathrm{atm})
+\phase\ce{H+(aq)}(10^{-10}\M).
+\]
+The oxidation half-reaction is
+\[
+\ce{H2(g) -> 2H+(aq) + 2e-},\qquad n=2.
+\]
+The corresponding reaction quotient is
+\[
+Q_{\mathrm{ox}}=\frac{[\ce{H+}]^2}{p_{\ce{H2}}/p^\circ}
+=\frac{(10^{-10})^2}{1}=10^{-20}.
+\]
+Then
+\begin{align*}
+E_{\mathrm{OP}}&=0-\frac{0.059}{2}\log_{10}(10^{-20})\\
+&=0+\frac{0.059\times20}{2}\\
+&=\boxed{+0.59\V}.
+\end{align*}
+This is the oxidation potential. The conventional electrode potential (reduction potential) is the negative of it:
+\[
+\boxed{E_{\mathrm{RP}}=-0.59\V}.
+\]
+At $25\Celsius$ and unit relative hydrogen pressure, the general conventional reduction potential of a hydrogen electrode can consequently be written as
+\[
+E_{\mathrm{RP}}=-0.059\,\mathrm{pH}.
+\]
+
+% Electrochemistry 02, pages 9--10
+\section{Use of the SHE to Determine Standard Electrode Potentials}
+\begin{enumerate}
+\item The potential of an individual electrode cannot be measured directly with an ordinary cell-voltage measurement; a potential difference between two electrodes is measured.
+\item We therefore determine the relative electrode potential with respect to a reference electrode, the standard hydrogen electrode.
+\item The given electrode is connected to the SHE as either the anode half-cell or the cathode half-cell, and the EMF of the resulting galvanic cell is measured under standard conditions.
+\end{enumerate}
+
+\subsection{Determination of the Standard Electrode Potential of Zinc}
+Consider the $\ce{Zn}/\ce{Zn^2+}$ or $\ce{Zn^2+}/\ce{Zn}$ electrode. Connect the zinc half-cell to the standard hydrogen electrode. Zinc acts as the anode in this combination and the SHE acts as the cathode.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\fill[blue!12] (0,0) rectangle (3,1.6);
+\fill[blue!12] (5,0) rectangle (8.4,1.6);
+\draw[thick] (0,2.4)--(0,0)--(3,0)--(3,2.4);
+\draw[thick] (5,2.4)--(5,0)--(8.4,0)--(8.4,2.4);
+\filldraw[fill=gray!45] (.65,.55) rectangle (1.1,2.65);
+\node at (.875,1.1) {Zn};
+\draw[thick] (.875,2.65)--(.875,3.55)--(3.95,3.55);
+\draw[thick] (4.55,3.55)--(7.15,3.55)--(7.15,2.85);
+\draw[thick] (4.25,3.55) circle (.3) node {$V$};
+\node[above] at (4.25,3.9) {Reading: $x$};
+\draw[thick,gray] (2.45,1.05)--(2.45,2.15)--(5.55,2.15)--(5.55,1.05);
+\node[above] at (4,2.15) {Salt bridge};
+\draw[thick] (6.7,2.7)--(6.7,.75)--(7.6,.75)--(7.6,2.35)--(8.0,2.35);
+\draw[thick] (6.7,2.7)--(7.15,2.7);
+\draw[thick] (7.15,2.85)--(7.15,1.0);
+\fill[black] (6.92,.9) rectangle (7.38,1.0);
+\draw[->] (8.7,2.35)--(7.65,2.35);
+\node[above] at (8.45,2.35) {\ce{H2}, $p^\circ$};
+\node at (1.5,.25) {\ce{Zn^2+}, $1\M$};
+\node at (6.7,.25) {Acid, $a_{\ce{H+}}=1$};
+\node[above] at (1.45,2.4) {$25\Celsius$};
+\node[above] at (6.2,2.4) {$25\Celsius$};
+\node[below,align=center] at (1.5,0) {Zn anode\\Oxidation};
+\node[below,align=center] at (6.7,0) {SHE cathode\\Reduction};
+\end{tikzpicture}
+\end{center}
+
+The cell is represented as
+\[
+\ce{Zn(s)}\phase\ce{Zn^2+}(1\M)
+\cellsep\ce{H+}(1\M)\phase\ce{H2(g)}(p^\circ)\phase\ce{Pt(s)}.
+\]
+The half-reactions are
+\begin{align*}
+\text{Anode:}\quad &\ce{Zn(s) -> Zn^2+(aq) + 2e-}\\
+\text{Cathode:}\quad &\ce{2H+(aq) + 2e- -> H2(g)}.
+\end{align*}
+Let the voltmeter reading be $x$. Then $\Estd=x$. Using the formula for standard cell potential,
+\begin{align*}
+\Estd&=E^\circ_{\mathrm{cathode}}-E^\circ_{\ce{Zn^2+}/\ce{Zn}}\\
+&=E^\circ_{\ce{H+}/\frac12\ce{H2}}-E^\circ_{\ce{Zn^2+}/\ce{Zn}}\\
+&=0-E^\circ_{\ce{Zn^2+}/\ce{Zn}}.
+\end{align*}
+Therefore,
+\[
+E^\circ_{\ce{Zn^2+}/\ce{Zn}}=-x.
+\]
+The standard cell voltage is approximately $0.76\V$; consequently,
+\[
+\boxed{E^\circ_{\ce{Zn^2+}/\ce{Zn}}=-0.76\V}.
+\]
+
+% Electrochemistry 02, pages 10--12
+\section{Electrochemical Series}
+The electrochemical series arranges redox couples in order of increasing standard reduction potential. In the arrangement used here, the most negative standard reduction potentials appear at the top and the most positive at the bottom.
+
+\subsection{Selected Standard Reduction Potentials}
+The table lists selected standard reduction potentials at 298 K.
+\begin{center}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Reduction half-reaction} & \textbf{Representation} & \textbf{SRP (V)}\\
+\midrule
+\ce{Li+ + e- -> Li} & $E^\circ_{\ce{Li+}/\ce{Li}}$ & $-3.05$\\
+\ce{Zn^2+ + 2e- -> Zn} & $E^\circ_{\ce{Zn^2+}/\ce{Zn}}$ & $-0.76$\\
+\ce{Fe^2+ + 2e- -> Fe} & $E^\circ_{\ce{Fe^2+}/\ce{Fe}}$ & $-0.45$\\
+\ce{2H+ + 2e- -> H2} & $E^\circ_{\ce{H+}/\frac12\ce{H2}}$ & $0.00$\\
+\ce{Cu^2+ + 2e- -> Cu} & $E^\circ_{\ce{Cu^2+}/\ce{Cu}}$ & $+0.34$\\
+\ce{Ag+ + e- -> Ag} & $E^\circ_{\ce{Ag+}/\ce{Ag}}$ & $+0.80$\\
+\ce{F2 + 2e- -> 2F-} & $E^\circ_{\frac12\ce{F2}/\ce{F-}}$ & $+2.87$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\draw[->,very thick,blue!65!black] (0,0)--(0,2.1);
+\node[align=center,right] at (.15,1.05) {Increasing reducing power\\of the reduced forms\\(towards the top)};
+\draw[->,very thick,red!65!black] (5.9,2.1)--(5.9,0);
+\node[align=center,right] at (6.05,1.05) {Increasing tendency to\\undergo reduction;\\stronger oxidizing agents};
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item The redox couples above hydrogen in this series have negative standard reduction potentials.
+\item The redox couples below hydrogen have positive standard reduction potentials.
+\item The selected SRP values extend from $-3.05\V$ to $+2.87\V$.
+\item The more positive the standard reduction potential, the greater the thermodynamic tendency for the oxidized species to undergo reduction. Thus, the further down this series, the stronger the oxidizing agent (for the oxidized forms).
+\item The more negative the standard reduction potential, the stronger the reducing agent (for the corresponding reduced form), because it has a greater tendency to undergo oxidation.
+\end{itemize}
+
+% Electrochemistry 02, page 12
+\example{Problem 1: Order of reducing and oxidizing power}
+The given standard reduction potentials are
+\[
+\begin{array}{c|r}
+\text{Redox couple} & \text{SRP (V)}\\ \hline
+X & +0.52\\
+Y & -3.03\\
+Z & -1.18
+\end{array}
+\]
+Find the order of reducing power.
+
+\sol The standard reduction potentials are in the order $X>Z>Y$. Therefore, the order of oxidizing power of the oxidized forms is
+\[
+\boxed{X>Z>Y}.
+\]
+$X$ corresponds to the strongest oxidizing agent and $Y$ to the weakest oxidizing agent. Conversely, the reducing power of the respective reduced forms is in the reverse order:
+\[
+\boxed{Y>Z>X}.
+\]
+Hence, $Y$ corresponds to the strongest reducing agent and $X$ to the weakest reducing agent.
+
+% Electrochemistry 02, page 13
+\example{Problem 2: Finding the strongest oxidizing agent}
+Given the standard reduction potentials
+\[
+\begin{array}{ll}
+E^\circ_{\ce{Cr^3+}/\ce{Cr}}&=-0.74\V,\\
+E^\circ_{\ce{Cr2O7^2-}/\ce{Cr^3+}}&=+1.33\V,\\
+E^\circ_{\ce{MnO4-}/\ce{Mn^2+}}&=+1.51\V,\\
+E^\circ_{\frac12\ce{Cl2}/\ce{Cl-}}&=+1.36\V,
+\end{array}
+\]
+which is the strongest oxidizing agent?
+
+\sol The oxidizing agent having the highest standard reduction potential has the greatest thermodynamic tendency to be reduced. Among the given couples, the permanganate couple has the greatest value, $+1.51\V$. Hence the strongest oxidizing agent is
+\[
+\boxed{\ce{MnO4-}}.
+\]
+The dichromate and permanganate values given refer to their reduction reactions in acidic solution.
+
+\newpage
+\subsection{Activity Sequence of Common Metals}
+The table below groups common metals relative to hydrogen based on their typical metal-ion/metal couples (exact potentials depend on the specific redox couple and oxidation state).
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Above hydrogen (negative SRP)} & \textbf{Hydrogen and below}\\
+\midrule
+Li & H (zero)\\
+K & Cu\\
+Ba & Hg\\
+Ca & Ag\\
+Na & Au\\
+Mg & Pt\\
+Al & \\
+Mn & \\
+Zn & \\
+Cr & \\
+Fe & \\
+Co & \\
+Ni & \\
+Pb & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The metals above hydrogen in this classroom sequence have negative standard reduction potentials for the relevant metal-ion/metal couples, whereas the listed metals below hydrogen have positive standard reduction potentials for the commonly considered couples.
+
+% Electrochemistry 02, page 14
+\subsection{Applications of the Electrochemical Series}
+\subsubsection*{Predicting the spontaneity of a galvanic cell}
+A spontaneous galvanic cell must have a positive EMF. Under standard conditions,
+\[
+\Estd=E^\circ_{\mathrm{cathode}}-E^\circ_{\mathrm{anode}}.
+\]
+For the cell reaction to proceed spontaneously in the stated direction,
+\begin{align*}
+\Estd&>0,\\
+E^\circ_{\mathrm{cathode}}-E^\circ_{\mathrm{anode}}&>0,\\
+E^\circ_{\mathrm{cathode}}&>E^\circ_{\mathrm{anode}}.
+\end{align*}
+Therefore, in the electrochemical series arranged above,
+\[
+\boxed{\text{The cathode couple should appear below the anode couple.}}
+\]
+
+\subsubsection*{Predicting the displacement of hydrogen from dilute mineral acids}
+Metals located above hydrogen in the electrochemical series have a tendency to displace hydrogen from dilute nonoxidizing mineral acids. The metal is oxidized, and the hydrogen ions in the acid are reduced to hydrogen gas (subject to the chemical conditions and reaction kinetics).
+
+\textbf{Example: Zinc and dilute sulfuric acid.}
+\[
+\ce{Zn(s) + H2SO4(aq) -> ZnSO4(aq) + H2(g)}.
+\]
+Here zinc changes from oxidation state $0$ to $+2$ in \ce{ZnSO4}; hydrogen changes from oxidation state $+1$ to $0$ in \ce{H2}.
+\begin{align*}
+\text{Oxidation (anode process):}\quad &\ce{Zn(s) -> Zn^2+(aq) + 2e-}\\
+\text{Reduction (cathode process):}\quad &\ce{2H+(aq) + 2e- -> H2(g)}.
+\end{align*}
+As zinc lies above hydrogen,
+\[
+\Estd=0-(-0.76)=+0.76\V>0.
+\]
+Hence this displacement reaction is spontaneous under standard conditions.
+
+\textbf{Example: Copper and dilute hydrochloric acid.}
+The hypothetical displacement reaction would be
+\[
+\ce{Cu(s) + 2HCl(aq) -> CuCl2(aq) + H2(g)}.
+\]
+Copper is below hydrogen in the electrochemical series. For this simple \ce{Cu^2+}/\ce{Cu} and \ce{H+}/\ce{H2} combination,
+\[
+\Estd=0-(+0.34)=-0.34\V<0.
+\]
+Therefore, copper does not spontaneously displace hydrogen gas from dilute nonoxidizing hydrochloric acid under the stated standard-condition reasoning.
+
+\end{document}
